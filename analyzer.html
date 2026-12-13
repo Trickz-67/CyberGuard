@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analyzer - CyberGuard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/analyzer.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg analyzer-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-shield-lock-fill"></i>
+                CyberGuard
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="scanner.html">Link Scanner</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="analyzer.html">AI Analyzer</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="analyzer-main">
+        <div class="container">
+
+            <section class="analyzer-heading text-center">
+                <div class="analyzer-icon">
+                    <i class="bi bi-robot"></i>
+                </div>
+
+                <div class="analyzer-tag">
+                    <span class="status-dot"></span>
+                    AI-POWERED SECURITY ANALYSIS
+                </div>
+
+                <h1>AI Content Analyzer</h1>
+
+                <p>
+                    Phân tích tin nhắn, email và nội dung đáng ngờ
+                    để nhận diện dấu hiệu lừa đảo trực tuyến.
+                </p>
+            </section>
+
+            <section class="analyzer-workspace">
+
+                <div class="analyzer-input-card">
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-kicker">CONTENT INSPECTION</span>
+                            <h2>Nhập nội dung cần phân tích</h2>
+                        </div>
+
+                        <span class="input-counter" id="charCounter">
+                            0 / 12000
+                        </span>
+                    </div>
+
+                    <label for="messageInput" class="form-label">
+                        Nội dung tin nhắn hoặc email
+                    </label>
+
+                    <textarea
+                        id="messageInput"
+                        class="analyzer-textarea"
+                        maxlength="12000"
+                        placeholder="Ví dụ: Xin chúc mừng! Bạn đã trúng thưởng một chiếc điện thoại. Hãy nhấn vào đường link bên dưới và cung cấp thông tin để nhận quà..."
+                    ></textarea>
+
+                    <div class="privacy-note">
+                        <i class="bi bi-shield-check"></i>
+                        <span>
+                            Không nhập mật khẩu, mã OTP hoặc thông tin
+                            tài chính cá nhân.
+                        </span>
+                    </div>
+
+                    <div class="analyzer-actions">
+                        <button id="clearButton" class="btn-clear" type="button">
+                            <i class="bi bi-trash3"></i>
+                            Xóa nội dung
+                        </button>
+
+                        <button id="analyzeButton" class="btn-analyze" type="button">
+                            <i class="bi bi-stars"></i>
+                            Analyze Content
+                        </button>
+                    </div>
+
+                    <div id="loadingState" class="analyzer-loading" hidden>
+                        <div class="loading-spinner"></div>
+                        <div>
+                            <strong>AI đang phân tích nội dung...</strong>
+                            <p>Vui lòng chờ trong giây lát.</p>
+                        </div>
+                    </div>
+
+                    <div id="errorMessage" class="analyzer-error" hidden>
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span id="errorText"></span>
+                    </div>
+                </div>
+
+                <section id="resultSection" class="analysis-results" hidden>
+
+                    <div class="result-header">
+                        <div>
+                            <span class="section-kicker">ANALYSIS REPORT</span>
+                            <h2>Kết quả phân tích</h2>
+                        </div>
+
+                        <span class="result-label">
+                            <i class="bi bi-check-circle"></i>
+                            AI Report
+                        </span>
+                    </div>
+
+                    <div class="risk-card" id="riskCard">
+                        <div class="risk-icon" id="riskIcon">
+                            <i class="bi bi-shield-exclamation"></i>
+                        </div>
+
+                        <div class="risk-information">
+                            <span>MỨC ĐỘ RỦI RO</span>
+                            <h3 id="riskLevel">Đang đánh giá</h3>
+                            <p id="riskSummary"></p>
+                        </div>
+                    </div>
+
+                    <div class="result-block">
+                        <h3>
+                            <i class="bi bi-search"></i>
+                            Tổng quan
+                        </h3>
+                        <p id="analysisSummary"></p>
+                    </div>
+
+                    <div class="result-block">
+                        <h3>
+                            <i class="bi bi-exclamation-diamond"></i>
+                            Dấu hiệu đáng chú ý
+                        </h3>
+                        <div id="warningList" class="analysis-list"></div>
+                    </div>
+
+                    <div class="result-block">
+                        <h3>
+                            <i class="bi bi-lightbulb"></i>
+                            Khuyến nghị
+                        </h3>
+                        <div id="recommendationList" class="analysis-list"></div>
+                    </div>
+
+                    <div class="result-disclaimer">
+                        <i class="bi bi-info-circle"></i>
+                        Kết quả do AI tạo ra chỉ mang tính tham khảo.
+                        Không có dấu hiệu được phát hiện không đồng nghĩa
+                        nội dung chắc chắn an toàn.
+                    </div>
+
+                </section>
+
+            </section>
+        </div>
+    </main>
+
+    <footer class="analyzer-footer">
+        <div class="container">
+            <p>
+                © <span id="currentYear"></span> CyberGuard.
+                Stay alert. Stay protected.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/analyzer.js"></script>
+</body>
+</html>

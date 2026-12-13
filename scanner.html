@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080D18">
+
+    <meta name="description"
+        content="CyberGuard Link Scanner - Tra cứu đường dẫn với Google Safe Browsing.">
+
+    <title>Link Scanner - CyberGuard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/scanner.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="main-header">
+
+        <nav class="navbar navbar-expand-lg">
+
+            <div class="container">
+
+                <a class="navbar-brand brand-logo" href="index.html">
+
+                    <span class="logo-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </span>
+
+                    <span>Cyber<span class="text-cyan">Guard</span></span>
+
+                </a>
+
+
+                <button class="navbar-toggler custom-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-label="Mở menu">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto mb-3 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Trang chủ</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="scanner.html">Link Scanner</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#features">Tính năng</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html#awareness">Kiến thức</a>
+                        </li>
+
+                    </ul>
+
+
+                    <div class="header-actions">
+
+                        <a href="index.html" class="btn btn-primary-custom">
+                            Trang chủ
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- SCANNER HERO -->
+
+        <section class="scanner-hero">
+
+            <div class="container">
+
+                <div class="scanner-heading">
+
+                    <div class="hero-label">
+                        <span class="status-dot"></span>
+                        CYBERGUARD SECURITY TOOLS
+                    </div>
+
+                    <h1>
+                        Link <span class="text-gradient">Scanner.</span>
+                    </h1>
+
+                    <p>
+                        Kiểm tra đường dẫn trước khi truy cập.
+                        Tra cứu các dấu hiệu nguy cơ đã được ghi nhận
+                        trong cơ sở dữ liệu Google Safe Browsing.
+                    </p>
+
+                </div>
+
+
+                <!-- SCANNER FORM -->
+
+                <div class="scanner-box">
+
+                    <div class="scanner-box-header">
+
+                        <div class="scanner-box-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <div>
+                            <h4>Website Security Checker</h4>
+
+                            <p>
+                                Nhập địa chỉ website bạn muốn kiểm tra
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="scannerForm">
+
+                        <label for="urlInput" class="scanner-label">
+                            Website URL
+                        </label>
+
+                        <div class="url-input-wrapper">
+
+                            <i class="bi bi-link-45deg"></i>
+
+                            <input
+                                type="text"
+                                id="urlInput"
+                                name="url"
+                                placeholder="https://example.com"
+                                autocomplete="url"
+                                maxlength="2048"
+                                required
+                            >
+
+                            <button type="button" id="clearButton"
+                                class="clear-button"
+                                aria-label="Xóa nội dung">
+
+                                <i class="bi bi-x-circle"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="scanner-input-note">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            Chỉ nhập URL. Không truy cập trực tiếp website
+                            đáng ngờ để kiểm tra.
+
+                        </div>
+
+
+                        <button type="submit"
+                            id="scanButton"
+                            class="btn btn-primary-custom scan-button">
+
+                            <i class="bi bi-search"></i>
+
+                            <span id="scanButtonText">Kiểm tra đường dẫn</span>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- LOADING -->
+
+                    <div id="loadingState" class="loading-state" hidden>
+
+                        <div class="scanner-spinner"></div>
+
+                        <h5>Đang phân tích đường dẫn...</h5>
+
+                        <p>
+                            Đang tra cứu dữ liệu an toàn mạng.
+                            Vui lòng chờ trong giây lát.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESULT -->
+
+                    <section id="resultSection"
+                        class="result-section"
+                        aria-live="polite"
+                        hidden>
+
+                        <div class="result-divider"></div>
+
+                        <div id="resultContent"></div>
+
+                    </section>
+
+
+                    <!-- ERROR -->
+
+                    <div id="errorMessage"
+                        class="error-message"
+                        role="alert"
+                        hidden>
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        <span id="errorText"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTICE -->
+
+                <div class="scanner-disclaimer">
+
+                    <i class="bi bi-shield-exclamation"></i>
+
+                    <div>
+
+                        <strong>Lưu ý về kết quả kiểm tra</strong>
+
+                        <p>
+                            Kết quả chỉ phản ánh dữ liệu được ghi nhận
+                            trong Google Safe Browsing tại thời điểm tra cứu.
+                            Một website không có kết quả cảnh báo
+                            vẫn có thể tiềm ẩn nguy cơ.
+                        </p>
+
+                        <a href="https://developers.google.com/safe-browsing"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Tìm hiểu về Google Safe Browsing
+                            <i class="bi bi-box-arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+
+        <section class="scanner-info section-padding">
+
+            <div class="container">
+
+                <div class="section-heading text-center">
+
+                    <span class="section-label">
+                        HOW IT WORKS
+                    </span>
+
+                    <h2>
+                        Kiểm tra đường dẫn
+                        <span class="text-gradient">như thế nào?</span>
+                    </h2>
+
+                    <p>
+                        CyberGuard sử dụng dữ liệu từ Google Safe Browsing
+                        để hỗ trợ tra cứu các URL có nguy cơ đã biết.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="scanner-info-card">
+
+                            <div class="info-step">01</div>
+
+                            <i class="bi bi-link-45deg"></i>
+
+                            <h5>Nhập đường dẫn</h5>
+
+                            <p>
+                                Cung cấp URL cần tra cứu vào công cụ Scanner.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="scanner-info-card">
+
+                            <div class="info-step">02</div>
+
+                            <i class="bi bi-database-check"></i>
+
+                            <h5>Tra cứu dữ liệu</h5>
+
+                            <p>
+                                Hệ thống gửi yêu cầu đến Google Safe Browsing
+                                thông qua máy chủ trung gian.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="scanner-info-card">
+
+                            <div class="info-step">03</div>
+
+                            <i class="bi bi-clipboard-data"></i>
+
+                            <h5>Hiển thị kết quả</h5>
+
+                            <p>
+                                Trình bày trạng thái tra cứu và
+                                những loại nguy cơ được phát hiện.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+
+                    <a href="index.html" class="navbar-brand brand-logo">
+
+                        <span class="logo-icon">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </span>
+
+                        <span>Cyber<span class="text-cyan">Guard</span></span>
+
+                    </a>
+
+                    <p class="footer-description">
+                        Nâng cao nhận thức và hỗ trợ người dùng
+                        sử dụng Internet an toàn hơn.
+                    </p>
+
+                </div>
+
+
+                <div class="col-lg-3">
+
+                    <h6>Liên kết</h6>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Trang chủ</a></li>
+
+                        <li><a href="scanner.html">Link Scanner</a></li>
+
+                        <li><a href="index.html#features">Tính năng</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="col-lg-3">
+
+                    <h6>Nguồn dữ liệu</h6>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="https://developers.google.com/safe-browsing"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Google Safe Browsing
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> CyberGuard.
+                    Educational Project.
+                </p>
+
+                <a href="#">
+                    Back to top
+                    <i class="bi bi-arrow-up"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scanner JS -->
+
+    <script src="js/scanner.js"></script>
+
+</body>
+</html>

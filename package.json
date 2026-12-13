@@ -1,0 +1,9 @@
+
+{
+  "name": "cyberguard",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "vercel": "^50.0.0"
+  }
+}
