@@ -74,7 +74,7 @@
         </div>
 
         <div class="topbar-right">
-            <div class="system-status"><span class="status-dot"></span> Profile Preview</div>
+            <div class="system-status"><span class="status-dot"></span>Connected to Firebase</div>
             <a href="profile.html" class="user-profile profile-nav-link">
                 <div class="user-avatar" id="topAvatar">G</div>
                 <div class="user-info">
@@ -94,7 +94,7 @@
                 <h2>My Profile</h2>
                 <p>Quản lý thông tin cá nhân và theo dõi hoạt động của bạn trên CyberGuard.</p>
             </div>
-            <span class="profile-status"><i class="bi bi-shield-check"></i> Guest account</span>
+            <span class="profile-status" id="accountStatus"><i class="bi bi-shield-check"></i>Loading account...</span>
         </section>
 
 
@@ -106,14 +106,28 @@
                     <h3 id="displayName">Guest User</h3>
                     <p id="displayEmail">guest@cyberguard.local</p>
                     <div class="profile-meta">
-                        <span><i class="bi bi-calendar3"></i> Guest account</span>
-                        <span><i class="bi bi-shield-check"></i> Profile preview</span>
+                        <span>
+                            <i class="bi bi-shield-check"></i>
+                            <span id="accountType">Firebase account</span>
+                        </span>
+                        <span>
+                            <i class="bi bi-person-check"></i>
+                            Verified session
+                        </span>
                     </div>
                 </div>
             </div>
-            <button class="btn-cyber" id="editProfileBtn" type="button">
-                <i class="bi bi-pencil-square"></i> Edit Profile
-            </button>
+            <div class="profile-hero-actions">
+
+                <button class="btn-cyber" id="editProfileBtn" type="button">
+                    <i class="bi bi-pencil-square"></i> Edit Profile
+                </button>
+
+                <button type="button" id="logoutBtn" class="logout-btn">
+                    <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                </button>
+
+            </div>
         </section>
 
 
@@ -272,10 +286,17 @@
 
 
         <section class="dashboard-note">
-            <div class="note-icon"><i class="bi bi-info-circle"></i></div>
+            <div class="note-icon">
+                <i class="bi bi-info-circle"></i>
+            </div>
+
             <div>
-                <strong>Profile Preview</strong>
-                <p>Thông tin chỉnh sửa được lưu trên trình duyệt hiện tại bằng localStorage. Các số liệu hoạt động là dữ liệu minh họa. Đăng nhập, đổi mật khẩu và xác thực sẽ được tích hợp sau.</p>
+                <strong>Firebase Account</strong>
+                <p>
+                    Your personal information is synchronized with Firebase.
+                    Profile changes are saved to your account and can be accessed
+                    when you sign in on another device.
+                </p>
             </div>
         </section>
 
@@ -288,6 +309,6 @@
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
-<script src="js/profile.js"></script>
+<script type="module" src="js/profile.js"></script>
 </body>
 </html>

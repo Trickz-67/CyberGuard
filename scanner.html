@@ -475,6 +475,10 @@
     <!-- Scanner JS -->
 
     <script src="js/scanner.js"></script>
+    <script type="module">
+    import { requireAuth } from "./js/auth.js";
 
+    requireAuth();
+</script>
 </body>
 </html>

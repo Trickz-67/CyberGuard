@@ -1,382 +1,975 @@
 
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="CyberGuard Personal Dashboard">
     <meta name="theme-color" content="#080D18">
+
     <title>Dashboard | CyberGuard</title>
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Dashboard CSS -->
     <link rel="stylesheet" href="css/dashboard.css">
+
 </head>
 
 <body>
 
-<aside class="sidebar" id="sidebar">
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
 
-    <a href="index.html" class="brand-logo">
-        <span class="logo-icon"><i class="bi bi-shield-lock-fill"></i></span>
-        <span>Cyber<span class="text-cyan">Guard</span></span>
-    </a>
+    <aside class="sidebar" id="sidebar">
 
-    <div class="sidebar-label">WORKSPACE</div>
-    <nav class="sidebar-nav">
-        <a href="#overview" class="sidebar-link active">
-            <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
-        </a>
-        <a href="#activity" class="sidebar-link">
-            <i class="bi bi-clock-history"></i><span>Recent Activity</span>
-        </a>
-        <a href="#security" class="sidebar-link">
-            <i class="bi bi-shield-check"></i><span>Security Overview</span>
-        </a>
-        <a href="#learning" class="sidebar-link">
-            <i class="bi bi-mortarboard"></i><span>Learning Progress</span>
-        </a>
-    </nav>
+        <!-- Brand -->
+        <a href="index.html" class="brand-logo">
 
-    <div class="sidebar-label">CYBER TOOLS</div>
-    <nav class="sidebar-nav">
-        <a href="scanner.html" class="sidebar-link">
-            <i class="bi bi-link-45deg"></i><span>Link Scanner</span>
-            <i class="bi bi-box-arrow-up-right link-external"></i>
-        </a>
-        <a href="analyzer.html" class="sidebar-link">
-            <i class="bi bi-robot"></i><span>AI Analyzer</span>
-            <i class="bi bi-box-arrow-up-right link-external"></i>
-        </a>
-        <a href="threats.html" class="sidebar-link">
-            <i class="bi bi-database-fill"></i><span>Threat Database</span>
-        </a>
-        <a href="news.html" class="sidebar-link">
-            <i class="bi bi-newspaper"></i><span>Security News</span>
-        </a>
-        <a href="learning.html" class="sidebar-link">
-            <i class="bi bi-book-half"></i><span>Learning Center</span>
-        </a>
-    </nav>
+            <span class="logo-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </span>
 
-    <div class="sidebar-label">ACCOUNT</div>
-    <nav class="sidebar-nav">
-        <a href="profile.html" class="sidebar-link">
-            <i class="bi bi-person-circle"></i><span>My Profile</span>
-        </a>
-    </nav>
+            <span>
+                Cyber<span class="text-cyan">Guard</span>
+            </span>
 
-    <div class="sidebar-bottom">
-        <div class="sidebar-help">
-            <div class="help-icon"><i class="bi bi-question-circle"></i></div>
-            <h6>Need help?</h6>
-            <p>Learn how to stay safe in the digital world.</p>
-            <a href="index.html#awareness">
-                Explore security tips <i class="bi bi-arrow-right"></i>
+        </a>
+
+
+        <!-- Workspace -->
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="sidebar-link active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Overview</span>
             </a>
-        </div>
 
-        <a href="index.html" class="back-home">
-            <i class="bi bi-arrow-left"></i> Back to homepage
-        </a>
-    </div>
-</aside>
-
-
-<div class="dashboard-wrapper">
-
-    <header class="dashboard-topbar">
-        <div class="topbar-left">
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
-                <i class="bi bi-list"></i>
-            </button>
-            <div>
-                <div class="breadcrumb-text">Workspace / Dashboard</div>
-                <h1>Personal Dashboard</h1>
-            </div>
-        </div>
-
-        <div class="topbar-right">
-            <div class="system-status">
-                <span class="status-dot"></span> System operational
-            </div>
-
-            <button class="notification-btn" type="button" aria-label="Thông báo">
-                <i class="bi bi-bell"></i>
-                <span class="notification-dot"></span>
-            </button>
-
-            <a href="profile.html" class="user-profile profile-nav-link" aria-label="Mở hồ sơ cá nhân">
-                <div class="user-avatar" id="dashboardAvatar">G</div>
-                <div class="user-info">
-                    <strong id="dashboardUserName">Guest User</strong>
-                    <span>Personal account</span>
-                </div>
-                <i class="bi bi-chevron-right profile-chevron"></i>
+            <a href="#activity" class="sidebar-link">
+                <i class="bi bi-clock-history"></i>
+                <span>Recent Activity</span>
             </a>
+
+            <a href="#security" class="sidebar-link">
+                <i class="bi bi-shield-check"></i>
+                <span>Security Overview</span>
+            </a>
+
+            <a href="#learning" class="sidebar-link">
+                <i class="bi bi-mortarboard"></i>
+                <span>Learning Progress</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Cyber Tools -->
+        <div class="sidebar-label">CYBER TOOLS</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="scanner.html" class="sidebar-link">
+                <i class="bi bi-link-45deg"></i>
+                <span>Link Scanner</span>
+                <i class="bi bi-box-arrow-up-right link-external"></i>
+            </a>
+
+            <a href="analyzer.html" class="sidebar-link">
+                <i class="bi bi-robot"></i>
+                <span>AI Analyzer</span>
+                <i class="bi bi-box-arrow-up-right link-external"></i>
+            </a>
+
+            <a href="threats.html" class="sidebar-link">
+                <i class="bi bi-database-fill"></i>
+                <span>Threat Database</span>
+            </a>
+
+            <a href="news.html" class="sidebar-link">
+                <i class="bi bi-newspaper"></i>
+                <span>Security News</span>
+            </a>
+
+            <a href="learning.html" class="sidebar-link">
+                <i class="bi bi-book-half"></i>
+                <span>Learning Center</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Account -->
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="profile.html" class="sidebar-link">
+                <i class="bi bi-person-circle"></i>
+                <span>My Profile</span>
+            </a>
+
+        </nav>
+
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+
+                <div class="help-icon">
+                    <i class="bi bi-question-circle"></i>
+                </div>
+
+                <h6>Need help?</h6>
+
+                <p>
+                    Learn how to stay safe in the digital world.
+                </p>
+
+                <a href="index.html#awareness">
+                    Explore security tips
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <a href="index.html" class="back-home">
+                <i class="bi bi-arrow-left"></i>
+                Back to homepage
+            </a>
+
         </div>
-    </header>
+
+    </aside>
 
 
-    <main class="dashboard-content" id="overview">
+    <!-- =====================================
+         DASHBOARD WRAPPER
+    ====================================== -->
 
-        <section class="welcome-section">
-            <div>
-                <span class="welcome-label">
-                    <i class="bi bi-stars"></i> YOUR SECURITY SPACE
-                </span>
-                <h2>Welcome back, <span class="text-gradient">User.</span></h2>
-                <p>Theo dõi hoạt động và nâng cao khả năng bảo vệ bản thân trong không gian mạng.</p>
-            </div>
-            <div class="welcome-date">
-                <i class="bi bi-calendar3"></i>
-                <span id="currentDate">Loading date...</span>
-            </div>
-        </section>
+    <div class="dashboard-wrapper">
 
 
-        <section class="stats-grid">
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Total Scans</span>
-                    <div class="stat-icon blue"><i class="bi bi-search"></i></div>
-                </div>
-                <div class="stat-value" data-count="128">0</div>
-                <div class="stat-bottom">
-                    <span class="stat-neutral">Demo data</span><span>All tools</span>
-                </div>
-            </article>
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
 
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Links Checked</span>
-                    <div class="stat-icon cyan"><i class="bi bi-link-45deg"></i></div>
-                </div>
-                <div class="stat-value" data-count="86">0</div>
-                <div class="stat-bottom">
-                    <span class="stat-neutral">Link Scanner</span><span>Demo data</span>
-                </div>
-            </article>
+        <header class="dashboard-topbar">
 
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Messages Analyzed</span>
-                    <div class="stat-icon purple"><i class="bi bi-chat-square-text"></i></div>
-                </div>
-                <div class="stat-value" data-count="42">0</div>
-                <div class="stat-bottom">
-                    <span class="stat-neutral">AI Analyzer</span><span>Demo data</span>
-                </div>
-            </article>
+            <div class="topbar-left">
 
-            <article class="stat-card">
-                <div class="stat-top">
-                    <span>Learning Progress</span>
-                    <div class="stat-icon green"><i class="bi bi-mortarboard"></i></div>
-                </div>
-                <div class="stat-value">65<span class="stat-percent">%</span></div>
-                <div class="stat-progress">
-                    <div class="progress-track"><div class="progress-fill" style="width:65%"></div></div>
-                    <span>Demo progress</span>
-                </div>
-            </article>
-        </section>
+                <button
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    type="button"
+                    aria-label="Mở menu"
+                >
+                    <i class="bi bi-list"></i>
+                </button>
 
-
-        <section class="dashboard-section">
-            <div class="section-heading">
                 <div>
-                    <span class="section-eyebrow">GET STARTED</span>
-                    <h3>Quick Actions</h3>
-                    <p>Truy cập nhanh các công cụ bảo mật của CyberGuard.</p>
+
+                    <div class="breadcrumb-text">
+                        Workspace / Dashboard
+                    </div>
+
+                    <h1>Personal Dashboard</h1>
+
                 </div>
+
             </div>
 
-            <div class="quick-actions-grid">
-                <a href="scanner.html" class="quick-action-card">
-                    <div class="quick-action-icon blue"><i class="bi bi-link-45deg"></i></div>
-                    <div class="quick-action-content">
-                        <h5>Scan a Link</h5>
-                        <p>Kiểm tra đường dẫn đáng ngờ trước khi truy cập.</p>
-                    </div>
-                    <i class="bi bi-arrow-up-right action-arrow"></i>
-                </a>
 
-                <a href="analyzer.html" class="quick-action-card">
-                    <div class="quick-action-icon purple"><i class="bi bi-robot"></i></div>
-                    <div class="quick-action-content">
-                        <h5>Analyze a Message</h5>
-                        <p>Phân tích nội dung tin nhắn hoặc email đáng ngờ.</p>
-                    </div>
-                    <i class="bi bi-arrow-up-right action-arrow"></i>
-                </a>
+            <div class="topbar-right">
 
-                <a href="learning.html" class="quick-action-card">
-                    <div class="quick-action-icon green"><i class="bi bi-book-half"></i></div>
-                    <div class="quick-action-content">
-                        <h5>Explore Academy</h5>
-                        <p>Tìm hiểu cách nhận diện và phòng tránh lừa đảo.</p>
-                    </div>
-                    <i class="bi bi-arrow-up-right action-arrow"></i>
-                </a>
-            </div>
-        </section>
-
-
-        <section class="dashboard-section" id="activity">
-            <div class="content-grid">
-
-                <div class="panel activity-panel">
-                    <div class="panel-header">
-                        <div>
-                            <span class="section-eyebrow">YOUR HISTORY</span>
-                            <h3>Recent Activity</h3>
-                        </div>
-                        <span class="demo-badge">SAMPLE</span>
-                    </div>
-
-                    <div class="activity-list">
-                        <div class="activity-item">
-                            <div class="activity-icon blue"><i class="bi bi-link-45deg"></i></div>
-                            <div class="activity-details"><h6>Website link checked</h6><p>Link Scanner</p></div>
-                            <div class="activity-result safe">Safe</div>
-                            <span class="activity-time">10:42 AM</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon purple"><i class="bi bi-chat-square-text"></i></div>
-                            <div class="activity-details"><h6>Message analyzed</h6><p>AI Analyzer</p></div>
-                            <div class="activity-result warning">Suspicious</div>
-                            <span class="activity-time">09:18 AM</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon blue"><i class="bi bi-link-45deg"></i></div>
-                            <div class="activity-details"><h6>Website link checked</h6><p>Link Scanner</p></div>
-                            <div class="activity-result safe">Safe</div>
-                            <span class="activity-time">Yesterday</span>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon purple"><i class="bi bi-chat-square-text"></i></div>
-                            <div class="activity-details"><h6>Email content analyzed</h6><p>AI Analyzer</p></div>
-                            <div class="activity-result danger">High Risk</div>
-                            <span class="activity-time">Yesterday</span>
-                        </div>
-                    </div>
-
-                    <div class="panel-footer">
-                        <span>Sample activity only. Real history is not connected yet.</span>
-                    </div>
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System operational
                 </div>
 
 
-                <div class="panel security-panel" id="security">
-                    <div class="panel-header">
-                        <div>
-                            <span class="section-eyebrow">SECURITY INSIGHTS</span>
-                            <h3>Security Overview</h3>
-                        </div>
-                        <i class="bi bi-shield-lock security-heading-icon"></i>
+                <button
+                    class="notification-btn"
+                    type="button"
+                    aria-label="Thông báo"
+                >
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+
+                <!-- Dynamic Firebase User Profile -->
+                <a
+                    href="profile.html"
+                    class="user-profile profile-nav-link"
+                    aria-label="Mở hồ sơ cá nhân"
+                >
+
+                    <div class="user-avatar" id="dashboardAvatar">
+                        U
                     </div>
 
-                    <div class="security-score">
-                        <div class="score-circle">
-                            <div class="score-circle-inner">
-                                <strong>82</strong><span>/ 100</span>
+                    <div class="user-info">
+
+                        <strong id="dashboardUserName">
+                            Loading...
+                        </strong>
+
+                        <span>Personal account</span>
+
+                    </div>
+
+                    <i class="bi bi-chevron-right profile-chevron"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="dashboard-content" id="overview">
+
+
+            <!-- =====================================
+                 WELCOME SECTION
+            ====================================== -->
+
+            <section class="welcome-section">
+
+                <div>
+
+                    <span class="welcome-label">
+                        <i class="bi bi-stars"></i>
+                        YOUR SECURITY SPACE
+                    </span>
+
+                    <h2>
+                        Welcome back,
+                        <span
+                            class="text-gradient"
+                            id="welcomeUserName"
+                        >
+                            User
+                        </span>.
+                    </h2>
+
+                    <p>
+                        Theo dõi hoạt động và nâng cao khả năng bảo vệ
+                        bản thân trong không gian mạng.
+                    </p>
+
+                </div>
+
+
+                <div class="welcome-date">
+
+                    <i class="bi bi-calendar3"></i>
+
+                    <span id="currentDate">
+                        Loading date...
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 STATISTICS
+            ====================================== -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Total Scans</span>
+
+                        <div class="stat-icon blue">
+                            <i class="bi bi-search"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-count="128">
+                        0
+                    </div>
+
+                    <div class="stat-bottom">
+                        <span class="stat-neutral">Demo data</span>
+                        <span>All tools</span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Links Checked</span>
+
+                        <div class="stat-icon cyan">
+                            <i class="bi bi-link-45deg"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-count="86">
+                        0
+                    </div>
+
+                    <div class="stat-bottom">
+                        <span class="stat-neutral">Link Scanner</span>
+                        <span>Demo data</span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Messages Analyzed</span>
+
+                        <div class="stat-icon purple">
+                            <i class="bi bi-chat-square-text"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value" data-count="42">
+                        0
+                    </div>
+
+                    <div class="stat-bottom">
+                        <span class="stat-neutral">AI Analyzer</span>
+                        <span>Demo data</span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <span>Learning Progress</span>
+
+                        <div class="stat-icon green">
+                            <i class="bi bi-mortarboard"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-value">
+                        65<span class="stat-percent">%</span>
+                    </div>
+
+                    <div class="stat-progress">
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                style="width:65%"
+                            ></div>
+                        </div>
+
+                        <span>Demo progress</span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 QUICK ACTIONS
+            ====================================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            GET STARTED
+                        </span>
+
+                        <h3>Quick Actions</h3>
+
+                        <p>
+                            Truy cập nhanh các công cụ bảo mật
+                            của CyberGuard.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions-grid">
+
+
+                    <!-- Link Scanner -->
+                    <a href="scanner.html" class="quick-action-card">
+
+                        <div class="quick-action-icon blue">
+                            <i class="bi bi-link-45deg"></i>
+                        </div>
+
+                        <div class="quick-action-content">
+
+                            <h5>Scan a Link</h5>
+
+                            <p>
+                                Kiểm tra đường dẫn đáng ngờ
+                                trước khi truy cập.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
+
+                    </a>
+
+
+                    <!-- AI Analyzer -->
+                    <a href="analyzer.html" class="quick-action-card">
+
+                        <div class="quick-action-icon purple">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <div class="quick-action-content">
+
+                            <h5>Analyze a Message</h5>
+
+                            <p>
+                                Phân tích nội dung tin nhắn
+                                hoặc email đáng ngờ.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
+
+                    </a>
+
+
+                    <!-- Learning Center -->
+                    <a href="learning.html" class="quick-action-card">
+
+                        <div class="quick-action-icon green">
+                            <i class="bi bi-book-half"></i>
+                        </div>
+
+                        <div class="quick-action-content">
+
+                            <h5>Explore Academy</h5>
+
+                            <p>
+                                Tìm hiểu cách nhận diện và
+                                phòng tránh lừa đảo.
+                            </p>
+
+                        </div>
+
+                        <i class="bi bi-arrow-up-right action-arrow"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 RECENT ACTIVITY
+            ====================================== -->
+
+            <section class="dashboard-section" id="activity">
+
+                <div class="content-grid">
+
+
+                    <!-- Activity Panel -->
+                    <div class="panel activity-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="section-eyebrow">
+                                    YOUR HISTORY
+                                </span>
+
+                                <h3>Recent Activity</h3>
+
                             </div>
+
+                            <span class="demo-badge">
+                                SAMPLE
+                            </span>
+
                         </div>
-                        <div class="score-description">
-                            <h5>Good Awareness</h5>
-                            <p>Đây là điểm minh họa cho giao diện, không phải đánh giá bảo mật thực tế.</p>
+
+
+                        <div class="activity-list">
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon blue">
+                                    <i class="bi bi-link-45deg"></i>
+                                </div>
+
+                                <div class="activity-details">
+                                    <h6>Website link checked</h6>
+                                    <p>Link Scanner</p>
+                                </div>
+
+                                <div class="activity-result safe">
+                                    Safe
+                                </div>
+
+                                <span class="activity-time">
+                                    10:42 AM
+                                </span>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon purple">
+                                    <i class="bi bi-chat-square-text"></i>
+                                </div>
+
+                                <div class="activity-details">
+                                    <h6>Message analyzed</h6>
+                                    <p>AI Analyzer</p>
+                                </div>
+
+                                <div class="activity-result warning">
+                                    Suspicious
+                                </div>
+
+                                <span class="activity-time">
+                                    09:18 AM
+                                </span>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon blue">
+                                    <i class="bi bi-link-45deg"></i>
+                                </div>
+
+                                <div class="activity-details">
+                                    <h6>Website link checked</h6>
+                                    <p>Link Scanner</p>
+                                </div>
+
+                                <div class="activity-result safe">
+                                    Safe
+                                </div>
+
+                                <span class="activity-time">
+                                    Yesterday
+                                </span>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon purple">
+                                    <i class="bi bi-chat-square-text"></i>
+                                </div>
+
+                                <div class="activity-details">
+                                    <h6>Email content analyzed</h6>
+                                    <p>AI Analyzer</p>
+                                </div>
+
+                                <div class="activity-result danger">
+                                    High Risk
+                                </div>
+
+                                <span class="activity-time">
+                                    Yesterday
+                                </span>
+
+                            </div>
+
                         </div>
+
+
+                        <div class="panel-footer">
+
+                            <span>
+                                Sample activity only.
+                                Real history is not connected yet.
+                            </span>
+
+                        </div>
+
                     </div>
 
-                    <div class="security-breakdown">
-                        <div class="breakdown-item">
-                            <div><span>Link checks</span><strong>86</strong></div>
-                            <div class="breakdown-track"><div style="width:78%"></div></div>
+
+                    <!-- Security Overview -->
+                    <div class="panel security-panel" id="security">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="section-eyebrow">
+                                    SECURITY INSIGHTS
+                                </span>
+
+                                <h3>Security Overview</h3>
+
+                            </div>
+
+                            <i class="bi bi-shield-lock security-heading-icon"></i>
+
                         </div>
-                        <div class="breakdown-item">
-                            <div><span>Message analysis</span><strong>42</strong></div>
-                            <div class="breakdown-track purple-track"><div style="width:58%"></div></div>
+
+
+                        <div class="security-score">
+
+                            <div class="score-circle">
+
+                                <div class="score-circle-inner">
+
+                                    <strong>82</strong>
+                                    <span>/ 100</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="score-description">
+
+                                <h5>Good Awareness</h5>
+
+                                <p>
+                                    Đây là điểm minh họa cho giao diện,
+                                    không phải đánh giá bảo mật thực tế.
+                                </p>
+
+                            </div>
+
                         </div>
-                        <div class="breakdown-item">
-                            <div><span>Learning progress</span><strong>65%</strong></div>
-                            <div class="breakdown-track green-track"><div style="width:65%"></div></div>
+
+
+                        <div class="security-breakdown">
+
+
+                            <div class="breakdown-item">
+
+                                <div>
+                                    <span>Link checks</span>
+                                    <strong>86</strong>
+                                </div>
+
+                                <div class="breakdown-track">
+                                    <div style="width:78%"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="breakdown-item">
+
+                                <div>
+                                    <span>Message analysis</span>
+                                    <strong>42</strong>
+                                </div>
+
+                                <div class="breakdown-track purple-track">
+                                    <div style="width:58%"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="breakdown-item">
+
+                                <div>
+                                    <span>Learning progress</span>
+                                    <strong>65%</strong>
+                                </div>
+
+                                <div class="breakdown-track green-track">
+                                    <div style="width:65%"></div>
+                                </div>
+
+                            </div>
+
                         </div>
+
                     </div>
+
                 </div>
 
-            </div>
-        </section>
+            </section>
 
 
-        <section class="dashboard-section" id="learning">
-            <div class="section-heading">
+            <!-- =====================================
+                 LEARNING PROGRESS
+            ====================================== -->
+
+            <section class="dashboard-section" id="learning">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-eyebrow">
+                            KEEP LEARNING
+                        </span>
+
+                        <h3>Learning Progress</h3>
+
+                        <p>
+                            Phát triển kiến thức để sử dụng Internet
+                            an toàn hơn.
+                        </p>
+
+                    </div>
+
+                    <a href="learning.html" class="text-link">
+                        Explore Academy
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="learning-grid">
+
+
+                    <!-- Lesson 1 -->
+                    <article class="learning-card">
+
+                        <div class="learning-card-top">
+
+                            <div class="learning-icon cyan">
+                                <i class="bi bi-fingerprint"></i>
+                            </div>
+
+                            <span class="lesson-tag">
+                                BEGINNER
+                            </span>
+
+                        </div>
+
+                        <h5>Personal Data Protection</h5>
+
+                        <p>
+                            Những nguyên tắc bảo vệ dữ liệu
+                            và thông tin cá nhân.
+                        </p>
+
+                        <div class="learning-progress-info">
+                            <span>Progress</span>
+                            <strong>80%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill"
+                                style="width:80%"
+                            ></div>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Lesson 2 -->
+                    <article class="learning-card">
+
+                        <div class="learning-card-top">
+
+                            <div class="learning-icon purple">
+                                <i class="bi bi-envelope-exclamation"></i>
+                            </div>
+
+                            <span class="lesson-tag">
+                                BEGINNER
+                            </span>
+
+                        </div>
+
+                        <h5>Phishing Awareness</h5>
+
+                        <p>
+                            Nhận diện email, tin nhắn và
+                            website giả mạo.
+                        </p>
+
+                        <div class="learning-progress-info">
+                            <span>Progress</span>
+                            <strong>55%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill purple-fill"
+                                style="width:55%"
+                            ></div>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Lesson 3 -->
+                    <article class="learning-card">
+
+                        <div class="learning-card-top">
+
+                            <div class="learning-icon green">
+                                <i class="bi bi-globe2"></i>
+                            </div>
+
+                            <span class="lesson-tag">
+                                INTERMEDIATE
+                            </span>
+
+                        </div>
+
+                        <h5>Web Security Basics</h5>
+
+                        <p>
+                            Tìm hiểu tên miền, HTTPS và các
+                            dấu hiệu website đáng ngờ.
+                        </p>
+
+                        <div class="learning-progress-info">
+                            <span>Progress</span>
+                            <strong>60%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div
+                                class="progress-fill green-fill"
+                                style="width:60%"
+                            ></div>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 DASHBOARD NOTE
+            ====================================== -->
+
+            <section class="dashboard-note">
+
+                <div class="note-icon">
+                    <i class="bi bi-info-circle"></i>
+                </div>
+
                 <div>
-                    <span class="section-eyebrow">KEEP LEARNING</span>
-                    <h3>Learning Progress</h3>
-                    <p>Phát triển kiến thức để sử dụng Internet an toàn hơn.</p>
+
+                    <strong>Dashboard Preview</strong>
+
+                    <p>
+                        Các số liệu, hoạt động và tiến độ hiện tại
+                        là dữ liệu minh họa. Khi tích hợp hệ thống
+                        tài khoản và cơ sở dữ liệu, Dashboard sẽ
+                        hiển thị thông tin thực tế.
+                    </p>
+
                 </div>
-                <a href="learning.html" class="text-link">Explore Academy <i class="bi bi-arrow-right"></i></a>
-            </div>
 
-            <div class="learning-grid">
-                <article class="learning-card">
-                    <div class="learning-card-top">
-                        <div class="learning-icon cyan"><i class="bi bi-fingerprint"></i></div>
-                        <span class="lesson-tag">BEGINNER</span>
-                    </div>
-                    <h5>Personal Data Protection</h5>
-                    <p>Những nguyên tắc bảo vệ dữ liệu và thông tin cá nhân.</p>
-                    <div class="learning-progress-info"><span>Progress</span><strong>80%</strong></div>
-                    <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
-                </article>
-
-                <article class="learning-card">
-                    <div class="learning-card-top">
-                        <div class="learning-icon purple"><i class="bi bi-envelope-exclamation"></i></div>
-                        <span class="lesson-tag">BEGINNER</span>
-                    </div>
-                    <h5>Phishing Awareness</h5>
-                    <p>Nhận diện email, tin nhắn và website giả mạo.</p>
-                    <div class="learning-progress-info"><span>Progress</span><strong>55%</strong></div>
-                    <div class="progress-track"><div class="progress-fill purple-fill" style="width:55%"></div></div>
-                </article>
-
-                <article class="learning-card">
-                    <div class="learning-card-top">
-                        <div class="learning-icon green"><i class="bi bi-globe2"></i></div>
-                        <span class="lesson-tag">INTERMEDIATE</span>
-                    </div>
-                    <h5>Web Security Basics</h5>
-                    <p>Tìm hiểu tên miền, HTTPS và các dấu hiệu website đáng ngờ.</p>
-                    <div class="learning-progress-info"><span>Progress</span><strong>60%</strong></div>
-                    <div class="progress-track"><div class="progress-fill green-fill" style="width:60%"></div></div>
-                </article>
-            </div>
-        </section>
+            </section>
 
 
-        <section class="dashboard-note">
-            <div class="note-icon"><i class="bi bi-info-circle"></i></div>
-            <div>
-                <strong>Dashboard Preview</strong>
-                <p>Các số liệu, hoạt động và tiến độ hiện tại là dữ liệu minh họa. Khi tích hợp hệ thống tài khoản và cơ sở dữ liệu, Dashboard sẽ hiển thị thông tin thực tế.</p>
-            </div>
-        </section>
+            <!-- =====================================
+                 FOOTER
+            ====================================== -->
 
-        <footer class="dashboard-footer">
-            <span>© <span id="currentYear"></span> CyberGuard. Educational Project.</span>
-            <span>Think Before You Click.</span>
-        </footer>
+            <footer class="dashboard-footer">
 
-    </main>
-</div>
+                <span>
+                    © <span id="currentYear"></span>
+                    CyberGuard. Educational Project.
+                </span>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+                <span>
+                    Think Before You Click.
+                </span>
 
-<script src="js/dashboard.js"></script>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+         SIDEBAR OVERLAY
+    ====================================== -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <!-- =====================================
+         DASHBOARD JAVASCRIPT
+    ====================================== -->
+
+    <script
+        type="module"
+        src="js/dashboard.js"
+    ></script>
+
 </body>
+
 </html>

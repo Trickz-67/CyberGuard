@@ -1,4 +1,10 @@
 
+import {
+    watchAuthState,
+    getUserProfile,
+    saveUserProfile
+} from "./auth.js";
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
@@ -19,21 +25,139 @@ document.addEventListener("DOMContentLoaded", () => {
     const dateElement = document.getElementById("currentDate");
 
     if (dateElement) {
-
-        const today = new Date();
-
-        dateElement.textContent = today.toLocaleDateString("en-US", {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        });
-
+        dateElement.textContent = new Date().toLocaleDateString(
+            "en-US",
+            {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
     }
 
 
     // =====================================
-    // 3. ANIMATED STATISTICS
+    // 3. CURRENT USER PROFILE
+    // =====================================
+
+    const dashboardUserName =
+        document.getElementById("dashboardUserName");
+
+    const dashboardAvatar =
+        document.getElementById("dashboardAvatar");
+
+    const welcomeUserName =
+        document.getElementById("welcomeUserName");
+
+
+    function renderUser(user, profile = {}) {
+
+        const emailName = user.email
+            ? user.email.split("@")[0]
+            : "";
+
+        let name =
+            profile.name ||
+            user.displayName ||
+            emailName ||
+            "CyberGuard User";
+
+        // Không hiển thị tên mặc định nếu có tên khác từ Firebase.
+        if (
+            name === "CyberGuard User" &&
+            (user.displayName || emailName)
+        ) {
+            name = user.displayName || emailName;
+        }
+
+        if (dashboardUserName) {
+            dashboardUserName.textContent = name;
+        }
+
+        if (welcomeUserName) {
+            welcomeUserName.textContent = name;
+        }
+
+        if (dashboardAvatar) {
+
+            const photoURL =
+                profile.photoURL ||
+                user.photoURL ||
+                "";
+
+            if (photoURL) {
+
+                dashboardAvatar.textContent = "";
+
+                dashboardAvatar.style.backgroundImage =
+                    `url("${photoURL}")`;
+
+                dashboardAvatar.style.backgroundSize = "cover";
+                dashboardAvatar.style.backgroundPosition = "center";
+
+            } else {
+
+                dashboardAvatar.style.backgroundImage = "none";
+
+                dashboardAvatar.textContent =
+                    name.charAt(0).toUpperCase();
+
+            }
+
+            dashboardAvatar.setAttribute(
+                "aria-label",
+                `${name}'s avatar`
+            );
+        }
+
+    }
+
+
+    // Firebase Auth state listener.
+    watchAuthState(async (user) => {
+
+        if (!user) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        // Hiển thị thông tin từ Authentication trước.
+        // Tránh để giao diện tiếp tục hiện Guest User khi đang tải Firestore.
+        renderUser(user);
+
+        try {
+
+            let profile = await getUserProfile(user.uid);
+
+            // Tạo hồ sơ nếu tài khoản chưa có document trong Firestore.
+            if (!profile) {
+
+                await saveUserProfile(user);
+
+                profile = await getUserProfile(user.uid);
+
+            }
+
+            renderUser(user, profile || {});
+
+        } catch (error) {
+
+            console.error(
+                "Dashboard profile loading error:",
+                error
+            );
+
+            // Nếu Firestore lỗi, vẫn giữ tên lấy từ Firebase Auth.
+            renderUser(user);
+
+        }
+
+    });
+
+
+    // =====================================
+    // 4. ANIMATED STATISTICS
     // =====================================
 
     const counters = document.querySelectorAll("[data-count]");
@@ -50,17 +174,13 @@ document.addEventListener("DOMContentLoaded", () => {
         function updateCounter(currentTime) {
 
             const elapsed = currentTime - startTime;
-
             const progress = Math.min(elapsed / duration, 1);
 
-            // Ease-out animation
             const easedProgress = 1 - Math.pow(1 - progress, 3);
 
-            const currentValue = Math.floor(
+            counter.textContent = Math.floor(
                 easedProgress * target
             );
-
-            counter.textContent = currentValue;
 
             if (progress < 1) {
                 requestAnimationFrame(updateCounter);
@@ -76,18 +196,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 4. SIDEBAR ELEMENTS
+    // 5. SIDEBAR ELEMENTS
     // =====================================
 
     const sidebar = document.getElementById("sidebar");
 
-    const menuToggle = document.getElementById("menuToggle");
+    const menuToggle =
+        document.getElementById("mobileMenuBtn");
 
-    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
 
 
     // =====================================
-    // 5. OPEN / CLOSE SIDEBAR
+    // 6. OPEN / CLOSE SIDEBAR
     // =====================================
 
     function openSidebar() {
@@ -95,7 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!sidebar || !sidebarOverlay) return;
 
         sidebar.classList.add("open");
-
         sidebarOverlay.classList.add("show");
 
         document.body.style.overflow = "hidden";
@@ -108,7 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!sidebar || !sidebarOverlay) return;
 
         sidebar.classList.remove("open");
-
         sidebarOverlay.classList.remove("show");
 
         document.body.style.overflow = "";
@@ -120,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         menuToggle.addEventListener("click", () => {
 
-            if (sidebar.classList.contains("open")) {
+            if (sidebar?.classList.contains("open")) {
                 closeSidebar();
             } else {
                 openSidebar();
@@ -132,67 +252,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     if (sidebarOverlay) {
-
         sidebarOverlay.addEventListener("click", closeSidebar);
-
     }
 
 
     // =====================================
-    // 6. SIDEBAR NAVIGATION
+    // 7. SIDEBAR NAVIGATION
     // =====================================
 
     const navigationLinks = document.querySelectorAll(
-        ".side-nav a"
+        ".sidebar-nav a"
     );
 
+    function updateActiveLink() {
 
-    const currentPath = window.location.pathname
-        .split("/")
-        .pop() || "index.html";
+        const currentPath =
+            window.location.pathname.split("/").pop() ||
+            "dashboard.html";
+
+        const currentHash = window.location.hash;
+
+        navigationLinks.forEach(link => {
+
+            const href = link.getAttribute("href");
+
+            if (!href) return;
+
+            const linkPath = href.split("#")[0];
+
+            const linkHash = href.includes("#")
+                ? "#" + href.split("#")[1]
+                : "";
+
+            let isActive = false;
+
+            if (linkPath && linkPath !== "index.html") {
+
+                isActive = linkPath === currentPath;
+
+            } else if (
+                currentPath === "dashboard.html" &&
+                linkHash &&
+                linkHash === currentHash
+            ) {
+
+                isActive = true;
+
+            }
+
+            link.classList.toggle("active", isActive);
+
+        });
+
+    }
+
+    updateActiveLink();
 
 
-    const currentHash = window.location.hash;
-
+    // =====================================
+    // 8. SIDEBAR LINK EVENTS
+    // =====================================
 
     navigationLinks.forEach(link => {
 
-        const href = link.getAttribute("href");
-
-        if (!href) return;
-
-        // External page links
-        const linkPath = href.split("#")[0];
-
-        // Same-page section links
-        const linkHash = href.includes("#")
-            ? "#" + href.split("#")[1]
-            : "";
-
-
-        let isActive = false;
-
-
-        if (linkPath && linkPath === currentPath) {
-
-            isActive = true;
-
-        } else if (
-            !linkPath &&
-            currentPath === "dashboard.html" &&
-            linkHash === currentHash &&
-            currentHash !== ""
-        ) {
-
-            isActive = true;
-
-        }
-
-
-        link.classList.toggle("active", isActive);
-
-
-        // Close mobile sidebar after navigation
         link.addEventListener("click", () => {
 
             if (window.innerWidth <= 767) {
@@ -205,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 7. HANDLE WINDOW RESIZE
+    // 9. WINDOW RESIZE
     // =====================================
 
     window.addEventListener("resize", () => {
@@ -218,7 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 8. CLOSE SIDEBAR WITH ESCAPE
+    // 10. ESCAPE KEY
     // =====================================
 
     document.addEventListener("keydown", event => {
@@ -231,11 +353,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // 9. SMOOTH SCROLL FOR DASHBOARD SECTIONS
+    // 11. SMOOTH SCROLL
     // =====================================
 
     document.querySelectorAll(
-        '.side-nav a[href^="#"]'
+        '.sidebar-nav a[href^="#"]'
     ).forEach(link => {
 
         link.addEventListener("click", event => {
@@ -266,8 +388,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
+    // Cập nhật trạng thái menu khi người dùng thay đổi hash.
+    window.addEventListener("hashchange", updateActiveLink);
+
+
     // =====================================
-    // 10. INITIALIZATION
+    // 12. INITIALIZATION
     // =====================================
 
     console.log(
@@ -275,8 +401,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "color: #00d4ff; font-size: 18px; font-weight: bold;"
     );
 
-    console.log(
-        "Dashboard initialized successfully."
-    );
+    console.log("Dashboard initialized successfully.");
 
 });

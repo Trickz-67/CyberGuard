@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberGuard - Đăng ký</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">C</span>
+            <span>Cyber<span>Guard</span></span>
+        </a>
+
+        <section class="auth-card">
+
+            <div class="auth-heading">
+                <div class="auth-symbol">⌁</div>
+                <h1>Create Account</h1>
+                <p>Tạo tài khoản CyberGuard để bắt đầu hành trình an toàn số.</p>
+            </div>
+
+            <button type="button" class="google-btn" id="googleRegister">
+                <span class="google-icon">G</span>
+                Sign up with Google
+            </button>
+
+            <div class="auth-divider">
+                <span>OR REGISTER WITH EMAIL</span>
+            </div>
+
+            <form id="registerForm">
+
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your full name"
+                    maxlength="60"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Enter your password again"
+                    minlength="8"
+                    required
+                >
+
+                <p class="auth-message" id="authMessage"></p>
+
+                <button type="submit" class="primary-btn" id="registerButton">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Sign In</a>
+            </p>
+
+        </section>
+
+        <p class="auth-footer">
+            © <span id="year"></span> CyberGuard. Secure your digital world.
+        </p>
+
+    </main>
+
+    <script type="module">
+        import {
+            registerWithEmail,
+            loginWithGoogle,
+            redirectIfLoggedIn
+        } from "./js/auth.js";
+
+        redirectIfLoggedIn();
+
+        const form = document.getElementById("registerForm");
+        const message = document.getElementById("authMessage");
+        const registerButton = document.getElementById("registerButton");
+        const googleButton = document.getElementById("googleRegister");
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        function showMessage(text, type = "error") {
+            message.textContent = text;
+            message.className = `auth-message ${type}`;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (name.length < 2) {
+                showMessage("Vui lòng nhập họ tên hợp lệ.");
+                return;
+            }
+
+            if (password.length < 8) {
+                showMessage("Mật khẩu cần có ít nhất 8 ký tự.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage("Mật khẩu xác nhận không khớp.");
+                return;
+            }
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Creating account...";
+
+            try {
+                await registerWithEmail(name, email, password);
+
+                showMessage("Tạo tài khoản thành công!", "success");
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                console.error(error);
+
+                const errors = {
+                    "auth/email-already-in-use": "Email này đã được sử dụng.",
+                    "auth/invalid-email": "Địa chỉ email không hợp lệ.",
+                    "auth/weak-password": "Mật khẩu chưa đủ mạnh."
+                };
+
+                showMessage(
+                    errors[error.code] || "Không thể tạo tài khoản. Vui lòng thử lại."
+                );
+
+                registerButton.disabled = false;
+                registerButton.textContent = "Create Account";
+            }
+        });
+
+        googleButton.addEventListener("click", async () => {
+            googleButton.disabled = true;
+            showMessage("");
+
+            try {
+                await loginWithGoogle();
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                console.error(error);
+
+                showMessage(
+                    error.code === "auth/popup-closed-by-user"
+                        ? "Bạn đã đóng cửa sổ đăng nhập Google."
+                        : "Đăng ký bằng Google thất bại. Vui lòng thử lại."
+                );
+
+                googleButton.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

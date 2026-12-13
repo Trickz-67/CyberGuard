@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberGuard - Đăng nhập</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">C</span>
+            <span>Cyber<span>Guard</span></span>
+        </a>
+
+        <section class="auth-card">
+
+            <div class="auth-heading">
+                <div class="auth-symbol">⌁</div>
+                <h1>Welcome Back</h1>
+                <p>Đăng nhập để tiếp tục bảo vệ thế giới số của bạn.</p>
+            </div>
+
+            <button type="button" class="google-btn" id="googleLogin">
+                <span class="google-icon">G</span>
+                Continue with Google
+            </button>
+
+            <div class="auth-divider">
+                <span>OR CONTINUE WITH EMAIL</span>
+            </div>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <p class="auth-message" id="authMessage"></p>
+
+                <button type="submit" class="primary-btn" id="loginButton">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+        </section>
+
+        <p class="auth-footer">
+            © <span id="year"></span> CyberGuard. Secure your digital world.
+        </p>
+
+    </main>
+
+    <script type="module">
+        import {
+            loginWithEmail,
+            loginWithGoogle,
+            redirectIfLoggedIn
+        } from "./js/auth.js";
+
+        redirectIfLoggedIn();
+
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("authMessage");
+        const loginButton = document.getElementById("loginButton");
+        const googleButton = document.getElementById("googleLogin");
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        function showMessage(text, type = "error") {
+            message.textContent = text;
+            message.className = `auth-message ${type}`;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+            try {
+                await loginWithEmail(email, password);
+
+                showMessage("Đăng nhập thành công!", "success");
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                console.error(error);
+
+                const errors = {
+                    "auth/invalid-credential": "Email hoặc mật khẩu không chính xác.",
+                    "auth/invalid-email": "Địa chỉ email không hợp lệ.",
+                    "auth/too-many-requests": "Bạn đã thử quá nhiều lần. Hãy thử lại sau."
+                };
+
+                showMessage(
+                    errors[error.code] || "Không thể đăng nhập. Vui lòng thử lại."
+                );
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In";
+            }
+        });
+
+        googleButton.addEventListener("click", async () => {
+            googleButton.disabled = true;
+            showMessage("");
+
+            try {
+                await loginWithGoogle();
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                console.error(error);
+
+                showMessage(
+                    error.code === "auth/popup-closed-by-user"
+                        ? "Bạn đã đóng cửa sổ đăng nhập Google."
+                        : "Đăng nhập Google thất bại. Vui lòng thử lại."
+                );
+
+                googleButton.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
