@@ -605,3 +605,88 @@
     }
 
 }
+
+
+/* =========================================
+   HYBRID AI SCANNER RESULTS
+========================================= */
+
+.result-suspicious {
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.result-suspicious .result-status-icon {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+}
+
+.result-unknown {
+    border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.result-unknown .result-status-icon {
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+}
+
+.result-ai-summary {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.result-source {
+    display: block;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.result-source p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.result-source a {
+    color: #00d4ff;
+    text-decoration: none;
+}
+
+.result-source a:hover {
+    text-decoration: underline;
+}
+
+.result-detail-title {
+    margin-top: 22px;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+    font-weight: 700;
+}
+
+.threat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.threat-item i {
+    color: #00d4ff;
+    margin-top: 4px;
+}
+
+.result-panel {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    .result-panel {
+        padding: 18px;
+    }
+
+    .result-status {
+        align-items: flex-start;
+    }
+}

@@ -1,73 +1,94 @@
 
+import { analyzeURL } from "./lib/url-features.js";
+import { checkGoogleThreat } from "./lib/threat-intel.js";
+import { analyzeURLWithAI } from "./lib/ai-engine.js";
+
+function getFinalStatus(google, heuristic, ai) {
+    // A confirmed Google threat always takes priority.
+    if (google.matches.length > 0) {
+        return "danger";
+    }
+
+    // Heuristic and AI can raise suspicion,
+    // but cannot independently confirm malware.
+    if (
+        heuristic.heuristicLevel === "high" ||
+        heuristic.heuristicLevel === "medium" ||
+        (
+            ai.available &&
+            ["medium", "high"].includes(
+                ai.analysis.riskLevel
+            )
+        )
+    ) {
+        return "suspicious";
+    }
+
+    // If the reputation database is unavailable,
+    // do not claim that the URL has no known threats.
+    if (!google.available) {
+        return "unknown";
+    }
+
+    return "no_match";
+}
+
 export default async function handler(req, res) {
+    res.setHeader("Cache-Control", "no-store");
 
-    // =====================================
-    // 1. CHECK HTTP METHOD
-    // =====================================
-
+    // 1. HTTP METHOD
     if (req.method !== "POST") {
-
         return res.status(405).json({
             success: false,
             message: "Method not allowed."
         });
-
     }
 
+    // 2. INPUT VALIDATION
+    let body = req.body;
 
-    // =====================================
-    // 2. GET API KEY
-    // =====================================
-
-    const API_KEY = process.env.GOOGLE_SAFE_BROWSING_API_KEY;
-
-    if (!API_KEY) {
-
-        return res.status(500).json({
-            success: false,
-            message: "Server API configuration is missing."
-        });
-
+    if (typeof body === "string") {
+        try {
+            body = JSON.parse(body);
+        } catch {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid request body."
+            });
+        }
     }
 
-
-    // =====================================
-    // 3. VALIDATE INPUT
-    // =====================================
-
-    const inputURL = req.body?.url;
+    const inputURL = body?.url;
 
     if (
         typeof inputURL !== "string" ||
         inputURL.trim().length === 0 ||
         inputURL.length > 2048
     ) {
-
         return res.status(400).json({
             success: false,
             message: "Please provide a valid URL."
         });
-
     }
 
-
+    // 3. URL VALIDATION
     let parsedURL;
 
     try {
+        let value = inputURL.trim();
 
-        parsedURL = new URL(inputURL.trim());
+        if (!/^https?:\/\//i.test(value)) {
+            value = "https://" + value;
+        }
+
+        parsedURL = new URL(value);
 
     } catch {
-
         return res.status(400).json({
             success: false,
             message: "Invalid URL format."
         });
-
     }
-
-
-    // Only allow HTTP and HTTPS URLs.
 
     if (
         !["http:", "https:"].includes(parsedURL.protocol) ||
@@ -75,187 +96,111 @@ export default async function handler(req, res) {
         parsedURL.username ||
         parsedURL.password
     ) {
-
         return res.status(400).json({
             success: false,
             message: "Only valid HTTP or HTTPS URLs are accepted."
         });
-
     }
 
+    // 4. FEATURE EXTRACTION
+    const urlAnalysis = analyzeURL(parsedURL);
 
-    // =====================================
-    // 4. PREPARE GOOGLE API REQUEST
-    // =====================================
+    // 5. PARALLEL THREAT INTELLIGENCE + AI
+    const [googleResult, aiResult] = await Promise.all([
+        checkGoogleThreat(parsedURL.href),
 
-    const endpoint =
-        "https://safebrowsing.googleapis.com/v4/threatMatches:find";
+        analyzeURLWithAI(
+            parsedURL.href,
+            urlAnalysis
+        )
+    ]);
 
-    const requestBody = {
+    // 6. FINAL SECURITY ASSESSMENT
+    const status = getFinalStatus(
+        googleResult,
+        urlAnalysis,
+        aiResult
+    );
 
-        client: {
-            clientId: "cyberguard-spck",
-            clientVersion: "1.0.0"
-        },
+    const threatNames = {
+        MALWARE: "Malware - Phần mềm độc hại",
 
-        threatInfo: {
+        SOCIAL_ENGINEERING:
+            "Social Engineering - Lừa đảo trực tuyến",
 
-            threatTypes: [
-                "MALWARE",
-                "SOCIAL_ENGINEERING",
-                "UNWANTED_SOFTWARE"
-            ],
-
-            platformTypes: [
-                "ANY_PLATFORM"
-            ],
-
-            threatEntryTypes: [
-                "URL"
-            ],
-
-            threatEntries: [
-                {
-                    url: parsedURL.href
-                }
-            ]
-
-        }
-
+        UNWANTED_SOFTWARE:
+            "Unwanted Software - Phần mềm không mong muốn"
     };
 
-
-    // =====================================
-    // 5. CALL GOOGLE SAFE BROWSING
-    // =====================================
-
-    try {
-
-        const googleResponse = await fetch(
-            `${endpoint}?key=${encodeURIComponent(API_KEY)}`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify(requestBody)
-            }
-        );
-
-
-        const googleData = await googleResponse.json();
-
-
-        // Google API error.
-
-        if (!googleResponse.ok) {
-
-            console.error(
-                "Safe Browsing API status:",
-                googleResponse.status
-            );
-
-            return res.status(502).json({
-                success: false,
-                message: "The security database is temporarily unavailable."
-            });
-
-        }
-
-
-        // =====================================
-        // 6. PROCESS RESULTS
-        // =====================================
-
-        const matches = Array.isArray(googleData.matches)
-            ? googleData.matches
-            : [];
-
-
-        const threatNames = {
-
-            MALWARE: "Malware - Phần mềm độc hại",
-
-            SOCIAL_ENGINEERING:
-                "Social Engineering - Lừa đảo trực tuyến",
-
-            UNWANTED_SOFTWARE:
-                "Unwanted Software - Phần mềm không mong muốn"
-
-        };
-
-
-        const detectedThreats = matches.map(match => ({
-
-            type: match.threatType,
-
-            name:
-                threatNames[match.threatType] ||
-                "Unidentified threat",
-
-            platform: match.platformType || "UNKNOWN"
-
-        }));
-
-
-        // =====================================
-        // 7. RETURN RESULT
-        // =====================================
-
-        if (matches.length > 0) {
-
-            return res.status(200).json({
-
-                success: true,
-
-                status: "danger",
-
-                checkedUrl: parsedURL.href,
-
-                message:
-                    "Google Safe Browsing found a matching threat.",
-
-                threats: detectedThreats,
-
-                source: "Google Safe Browsing"
-
-            });
-
-        }
-
-
-        return res.status(200).json({
-
-            success: true,
-
-            status: "no_match",
-
-            checkedUrl: parsedURL.href,
-
-            message:
-                "No matching threat was found in the checked lists.",
-
-            threats: [],
-
+    const threats = googleResult.matches.flatMap(match =>
+        match.types.map(type => ({
+            type,
+            name: threatNames[type] || type,
             source: "Google Safe Browsing"
+        }))
+    );
 
-        });
+    const messages = {
+        danger:
+            "Google Safe Browsing đã ghi nhận URL này trong danh sách nguy cơ.",
 
+        suspicious:
+            "Phát hiện một số dấu hiệu đáng ngờ cần kiểm tra thêm.",
 
-    } catch (error) {
+        no_match:
+            "Không tìm thấy URL trong danh sách nguy cơ đã kiểm tra.",
 
-        console.error("Scanner error:", error.message);
+        unknown:
+            "Chưa đủ dữ liệu để hoàn thành việc đánh giá an toàn."
+    };
 
-        return res.status(500).json({
+    // 7. RESPONSE
+    return res.status(200).json({
+        success: true,
 
-            success: false,
+        status,
 
-            message: "Unable to complete the security check."
+        checkedUrl: parsedURL.href,
 
-        });
+        message: messages[status],
 
-    }
+        threats,
 
+        heuristic: {
+            level: urlAnalysis.heuristicLevel,
+            suspiciousCount: urlAnalysis.suspiciousCount,
+            signals: urlAnalysis.signals,
+            features: urlAnalysis.features
+        },
+
+        ai: {
+            available: aiResult.available,
+            analysis: aiResult.available
+                ? aiResult.analysis
+                : null,
+            error: aiResult.available
+                ? null
+                : aiResult.error
+        },
+
+        intelligence: {
+            google: {
+                available: googleResult.available,
+                source: googleResult.available
+                    ? googleResult.source
+                    : null,
+                error: googleResult.available
+                    ? null
+                    : googleResult.error
+            },
+
+            customModel: {
+                status: "not_configured",
+                message:
+                    "Custom ML model will be integrated after dataset validation."
+            }
+        },
+
+        timestamp: new Date().toISOString()
+    });
 }

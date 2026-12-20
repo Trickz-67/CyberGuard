@@ -1,14 +1,34 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the CyberGuard Threat Database, browse demonstration threat records, and learn about online security risks.">
+
     <title>Threat Database | CyberGuard</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/threats.css">
 </head>
 
@@ -16,15 +36,30 @@
 
 <div class="app-layout">
 
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
     <aside class="sidebar" id="sidebar">
+
         <a href="index.html" class="brand">
-            <span class="brand-icon"><i class="bi bi-shield-lock-fill"></i></span>
-            <span>Cyber<span>Guard</span></span>
+
+            <span class="brand-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </span>
+
+            <span>
+                Cyber<span>Guard</span>
+            </span>
+
         </a>
 
-        <div class="nav-label">WORKSPACE</div>
+        <div class="nav-label">
+            WORKSPACE
+        </div>
 
         <nav class="side-nav">
+
             <a href="dashboard.html">
                 <i class="bi bi-grid-1x2-fill"></i>
                 <span>Overview</span>
@@ -50,244 +85,806 @@
                 <span>Security News</span>
             </a>
 
-            <a href="index.html#feature-news">
-                <i class="bi bi-newspaper"></i>
-                <span>Security News</span>
-            </a>
-
-            <a href="index.html#awareness">
+            <a href="learning.html">
                 <i class="bi bi-mortarboard-fill"></i>
                 <span>Learning Center</span>
             </a>
+
         </nav>
 
+        <!-- Sidebar bottom -->
+
         <div class="sidebar-bottom">
+
             <div class="sidebar-help">
-                <div class="help-icon"><i class="bi bi-headset"></i></div>
+
+                <div class="help-icon">
+                    <i class="bi bi-headset"></i>
+                </div>
+
                 <h6>Need assistance?</h6>
-                <p>Learn how to stay safe online.</p>
-                <a href="index.html#awareness">Explore resources <i class="bi bi-arrow-right"></i></a>
+
+                <p>
+                    Learn how to stay safe online.
+                </p>
+
+                <a href="learning.html">
+                    Explore resources
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
             </div>
 
             <a href="index.html" class="back-home">
+
                 <i class="bi bi-arrow-left"></i>
+
                 Back to homepage
+
             </a>
+
         </div>
+
     </aside>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Mobile sidebar overlay -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
 
     <main class="main-content">
 
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
         <header class="topbar">
-            <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">
+
+            <button
+                class="mobile-menu"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-controls="sidebar"
+                aria-expanded="false"
+            >
+
                 <i class="bi bi-list"></i>
+
             </button>
 
+
             <div class="breadcrumb-text">
-                Workspace <i class="bi bi-chevron-right"></i> Threat Database
+
+                Workspace
+
+                <i class="bi bi-chevron-right"></i>
+
+                Threat Database
+
             </div>
 
+
             <div class="topbar-right">
+
                 <span class="system-status">
+
                     <span class="status-dot"></span>
+
                     System Operational
+
                 </span>
-                <div class="user-avatar">G</div>
+
+
+                <a
+                    href="profile.html"
+                    class="user-avatar"
+                    aria-label="Open user profile"
+                >
+                    G
+                </a>
+
             </div>
+
         </header>
+
+
+
+        <!-- =================================
+             PAGE CONTENT
+        ================================== -->
 
         <section class="page-content">
 
+
+            <!-- =================================
+                 PAGE HEADING
+            ================================== -->
+
             <div class="page-heading">
+
                 <div>
-                    <div class="eyebrow">THREAT INTELLIGENCE</div>
-                    <h1>Threat Database</h1>
-                    <p>Explore reported suspicious URLs, domains and online threats.</p>
+
+                    <div class="eyebrow">
+                        THREAT INTELLIGENCE
+                    </div>
+
+                    <h1>
+                        Threat Database
+                    </h1>
+
+                    <p>
+                        Explore demonstration records of suspicious
+                        domains and common online threats.
+                    </p>
+
                 </div>
+
 
                 <div class="database-status">
+
                     <i class="bi bi-database-check"></i>
+
                     Sample database
+
                 </div>
+
             </div>
 
-            <!-- Statistics -->
+
+
+            <!-- =================================
+                 STATISTICS
+            ================================== -->
 
             <section class="stats-grid">
 
+
+                <!-- Total reports -->
+
                 <div class="stat-card">
+
                     <div class="stat-top">
-                        <span>Total Reports</span>
+
+                        <span>
+                            Total Reports
+                        </span>
+
                         <i class="bi bi-files"></i>
+
                     </div>
-                    <div class="stat-value">2,481</div>
-                    <div class="stat-description">Sample records</div>
+
+                    <div
+                        class="stat-value"
+                        id="totalReports"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        Demo records
+                    </div>
+
                 </div>
 
+
+                <!-- High risk -->
+
                 <div class="stat-card">
+
                     <div class="stat-top">
-                        <span>High Risk</span>
+
+                        <span>
+                            High Risk
+                        </span>
+
                         <i class="bi bi-shield-fill-exclamation"></i>
+
                     </div>
-                    <div class="stat-value danger-text">684</div>
-                    <div class="stat-description">Reported as dangerous</div>
+
+                    <div
+                        class="stat-value danger-text"
+                        id="highRiskCount"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        High-risk demo records
+                    </div>
+
                 </div>
 
+
+                <!-- Suspicious -->
+
                 <div class="stat-card">
+
                     <div class="stat-top">
-                        <span>Suspicious</span>
+
+                        <span>
+                            Suspicious
+                        </span>
+
                         <i class="bi bi-exclamation-triangle"></i>
+
                     </div>
-                    <div class="stat-value warning-text">912</div>
-                    <div class="stat-description">Requires further review</div>
+
+                    <div
+                        class="stat-value warning-text"
+                        id="mediumRiskCount"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        Medium-risk demo records
+                    </div>
+
                 </div>
 
+
+                <!-- Low risk -->
+
                 <div class="stat-card">
+
                     <div class="stat-top">
-                        <span>Safe Records</span>
+
+                        <span>
+                            Safe Records
+                        </span>
+
                         <i class="bi bi-shield-check"></i>
+
                     </div>
-                    <div class="stat-value success-text">885</div>
-                    <div class="stat-description">Marked as low risk</div>
+
+                    <div
+                        class="stat-value success-text"
+                        id="lowRiskCount"
+                    >
+                        0
+                    </div>
+
+                    <div class="stat-description">
+                        Low-risk demo records
+                    </div>
+
                 </div>
 
             </section>
 
-            <!-- Search -->
+
+
+            <!-- =================================
+                 THREAT INTELLIGENCE EXPLORER
+            ================================== -->
 
             <section class="search-panel">
 
+
+                <!-- Section heading -->
+
                 <div class="section-heading">
+
                     <div>
-                        <h2>Threat Intelligence Explorer</h2>
-                        <p>Search and filter reported threats.</p>
+
+                        <h2>
+                            Threat Intelligence Explorer
+                        </h2>
+
+                        <p>
+                            Search, filter and explore threat records.
+                        </p>
+
                     </div>
-                    <span class="sample-label">DEMO DATA</span>
+
+
+                    <span class="sample-label">
+                        DEMO DATA
+                    </span>
+
                 </div>
+
+
+
+                <!-- Search controls -->
 
                 <div class="search-controls">
 
+
+                    <!-- Search -->
+
                     <div class="search-box">
+
                         <i class="bi bi-search"></i>
+
                         <input
                             type="text"
                             id="searchInput"
                             placeholder="Search URL, domain or threat type..."
                             autocomplete="off"
+                            aria-label="Search threat records"
                         >
-                        <button id="clearSearch" aria-label="Clear search">
+
+                        <button
+                            id="clearSearch"
+                            type="button"
+                            aria-label="Clear search"
+                        >
+
                             <i class="bi bi-x-lg"></i>
+
                         </button>
+
                     </div>
 
-                    <select id="riskFilter" class="filter-select">
-                        <option value="all">All risk levels</option>
-                        <option value="high">High Risk</option>
-                        <option value="medium">Suspicious</option>
-                        <option value="low">Low Risk</option>
+
+
+                    <!-- Risk filter -->
+
+                    <select
+                        id="riskFilter"
+                        class="filter-select"
+                        aria-label="Filter by risk level"
+                    >
+
+                        <option value="all">
+                            All risk levels
+                        </option>
+
+                        <option value="high">
+                            High Risk
+                        </option>
+
+                        <option value="medium">
+                            Suspicious
+                        </option>
+
+                        <option value="low">
+                            Low Risk
+                        </option>
+
                     </select>
 
-                    <select id="typeFilter" class="filter-select">
-                        <option value="all">All threat types</option>
-                        <option value="Phishing">Phishing</option>
-                        <option value="Malware">Malware</option>
-                        <option value="Scam">Scam</option>
-                        <option value="Suspicious Domain">Suspicious Domain</option>
+
+
+                    <!-- Threat type filter -->
+
+                    <select
+                        id="typeFilter"
+                        class="filter-select"
+                        aria-label="Filter by threat type"
+                    >
+
+                        <option value="all">
+                            All threat types
+                        </option>
+
+                        <option value="Phishing">
+                            Phishing
+                        </option>
+
+                        <option value="Malware">
+                            Malware
+                        </option>
+
+                        <option value="Scam">
+                            Scam
+                        </option>
+
+                        <option value="Ransomware">
+                            Ransomware
+                        </option>
+
+                        <option value="Spyware">
+                            Spyware
+                        </option>
+
+                        <option value="Suspicious Domain">
+                            Suspicious Domain
+                        </option>
+
+                    </select>
+
+
+
+                    <!-- Status filter -->
+
+                    <select
+                        id="statusFilter"
+                        class="filter-select"
+                        aria-label="Filter by review status"
+                    >
+
+                        <option value="all">
+                            All statuses
+                        </option>
+
+                        <option value="Under review">
+                            Under review
+                        </option>
+
+                        <option value="Reported">
+                            Reported
+                        </option>
+
+                        <option value="Pending review">
+                            Pending review
+                        </option>
+
+                        <option value="Reviewed">
+                            Reviewed
+                        </option>
+
                     </select>
 
                 </div>
+
+
+
+                <!-- =================================
+                     TABLE TOOLBAR
+                ================================== -->
+
+                <div class="table-toolbar">
+
+
+                    <span class="toolbar-label">
+
+                        <i class="bi bi-sort-down"></i>
+
+                        Sort records:
+
+                    </span>
+
+
+                    <select
+                        id="sortFilter"
+                        class="filter-select sort-select"
+                        aria-label="Sort threat records"
+                    >
+
+                        <option value="newest">
+                            Newest first
+                        </option>
+
+                        <option value="oldest">
+                            Oldest first
+                        </option>
+
+                        <option value="risk">
+                            Highest risk first
+                        </option>
+
+                        <option value="name">
+                            Domain A–Z
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="button"
+                        id="resetFilters"
+                        class="reset-button"
+                    >
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+
+                        Reset filters
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- =================================
+                     RESULT SUMMARY
+                ================================== -->
 
                 <div class="result-summary">
-                    <span id="resultCount">Showing 8 records</span>
-                    <span><i class="bi bi-info-circle"></i> Demo records are not live threat intelligence.</span>
+
+                    <span id="resultCount">
+                        Showing 0 records
+                    </span>
+
+
+                    <span>
+
+                        <i class="bi bi-info-circle"></i>
+
+                        Demo records are not live threat intelligence.
+
+                    </span>
+
                 </div>
 
-                <!-- Table -->
+
+
+                <!-- =================================
+                     THREAT TABLE
+                ================================== -->
 
                 <div class="table-responsive">
+
                     <table class="threat-table">
+
                         <thead>
+
                             <tr>
-                                <th>URL / DOMAIN</th>
-                                <th>THREAT TYPE</th>
-                                <th>RISK LEVEL</th>
-                                <th>REPORTED</th>
-                                <th>STATUS</th>
-                                <th></th>
+
+                                <th>
+                                    URL / DOMAIN
+                                </th>
+
+                                <th>
+                                    THREAT TYPE
+                                </th>
+
+                                <th>
+                                    RISK LEVEL
+                                </th>
+
+                                <th>
+                                    REPORTED
+                                </th>
+
+                                <th>
+                                    STATUS
+                                </th>
+
+                                <th>
+                                    ACTION
+                                </th>
+
                             </tr>
+
                         </thead>
 
+
                         <tbody id="threatTableBody">
+
+                            <!-- JavaScript renders records here -->
+
                         </tbody>
+
                     </table>
+
                 </div>
 
-                <div class="empty-state" id="emptyState">
+
+
+                <!-- =================================
+                     EMPTY STATE
+                ================================== -->
+
+                <div
+                    class="empty-state"
+                    id="emptyState"
+                    role="status"
+                >
+
                     <i class="bi bi-search"></i>
-                    <h5>No matching records found</h5>
-                    <p>Try changing your search or filter settings.</p>
+
+                    <h5>
+                        No matching records found
+                    </h5>
+
+                    <p>
+                        Try changing your search or filter settings.
+                    </p>
+
                 </div>
+
+
+
+                <!-- =================================
+                     PAGINATION
+                ================================== -->
+
+                <div
+                    class="pagination-container"
+                    id="paginationContainer"
+                >
+
+                    <span id="paginationInfo">
+                        Showing records
+                    </span>
+
+
+                    <div
+                        class="pagination-buttons"
+                        id="paginationButtons"
+                        aria-label="Threat database pagination"
+                    >
+
+                        <!-- JavaScript renders buttons here -->
+
+                    </div>
+
+                </div>
+
 
             </section>
 
-            <!-- Information -->
+
+
+            <!-- =================================
+                 INFORMATION PANEL
+            ================================== -->
 
             <section class="info-panel">
+
+
                 <div class="info-icon">
+
                     <i class="bi bi-info-circle-fill"></i>
+
                 </div>
 
+
                 <div>
-                    <h5>About the Threat Database</h5>
+
+                    <h5>
+                        About the Threat Database
+                    </h5>
+
                     <p>
-                        This section is currently using demonstration records.
-                        A threat being listed here does not establish that it is
-                        actually malicious. Real threat intelligence sources,
-                        verification and reporting features will be integrated
+
+                        This section currently uses demonstration
+                        records for interface and functionality testing.
+
+                        A record listed here does not establish that
+                        a domain is actually malicious or safe.
+
+                        Real threat intelligence sources, verification
+                        and reporting features will be integrated
                         in a later development stage.
+
                     </p>
+
                 </div>
+
             </section>
 
+
+
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
             <footer class="page-footer">
-                <span>© <span id="currentYear"></span> CyberGuard. All rights reserved.</span>
-                <span>Stay alert. Stay protected.</span>
+
+                <span>
+
+                    ©
+
+                    <span id="currentYear"></span>
+
+                    CyberGuard. All rights reserved.
+
+                </span>
+
+
+                <span>
+                    Stay alert. Stay protected.
+                </span>
+
             </footer>
 
+
         </section>
+
     </main>
+
 </div>
 
-<!-- Threat detail modal -->
 
-<div class="modal fade" id="threatModal" tabindex="-1" aria-hidden="true">
+
+<!-- =====================================
+     THREAT DETAIL MODAL
+====================================== -->
+
+<div
+    class="modal fade"
+    id="threatModal"
+    tabindex="-1"
+    aria-labelledby="threatModalTitle"
+    aria-hidden="true"
+>
+
     <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content threat-modal">
 
+
+            <!-- Modal header -->
+
             <div class="modal-header">
+
                 <div>
-                    <span class="eyebrow">THREAT DETAILS</span>
-                    <h5 class="modal-title">Record information</h5>
+
+                    <span class="eyebrow">
+                        THREAT DETAILS
+                    </span>
+
+                    <h5
+                        class="modal-title"
+                        id="threatModalTitle"
+                    >
+                        Record information
+                    </h5>
+
                 </div>
 
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
             </div>
 
-            <div class="modal-body" id="threatDetails">
+
+
+            <!-- Modal body -->
+
+            <div
+                class="modal-body"
+                id="threatDetails"
+            >
+
+                <!-- JavaScript renders threat details here -->
+
             </div>
+
+
+
+            <!-- Modal footer -->
 
             <div class="modal-footer">
-                <button class="btn-close-modal" data-bs-dismiss="modal">Close</button>
+
+                <button
+                    type="button"
+                    class="btn-close-modal"
+                    data-bs-dismiss="modal"
+                >
+                    Close
+                </button>
+
             </div>
 
+
         </div>
+
     </div>
+
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
 <script src="js/threats.js"></script>
 
 </body>
+
 </html>

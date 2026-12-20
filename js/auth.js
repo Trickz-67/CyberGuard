@@ -19,10 +19,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const googleProvider = new GoogleAuthProvider();
-
 const dashboardUrl = "dashboard.html";
 
-// Xác định phương thức đăng nhập.
+
+// ==========================================
+// 1. GET LOGIN PROVIDER
+// ==========================================
+
 function getProvider(user) {
     const providers = user.providerData || [];
 
@@ -33,7 +36,11 @@ function getProvider(user) {
     return "password";
 }
 
-// Tạo hoặc đồng bộ profile.
+
+// ==========================================
+// 2. CREATE / SYNC USER PROFILE
+// ==========================================
+
 export async function saveUserProfile(user, extraData = {}) {
 
     if (!user || !user.uid) {
@@ -43,30 +50,41 @@ export async function saveUserProfile(user, extraData = {}) {
     const userRef = doc(db, "users", user.uid);
     const snapshot = await getDoc(userRef);
 
-    const oldData = snapshot.exists() ? snapshot.data() : {};
+    const oldData = snapshot.exists()
+        ? snapshot.data()
+        : {};
 
     const oldName = oldData.name;
 
-    // Không giữ lại tên Guest User hoặc tên mặc định cũ.
     const isDefaultName =
         !oldName ||
         oldName === "Guest User" ||
         oldName === "CyberGuard User";
 
-    const name = extraData.name?.trim() ||
+    const name =
+        extraData.name?.trim() ||
         (isDefaultName ? "" : oldName) ||
         user.displayName ||
         user.email?.split("@")[0] ||
         "CyberGuard User";
 
+    // Firestore photoURL được ưu tiên để giữ ảnh Cloudinary.
+    const photoURL =
+        extraData.photoURL ||
+        oldData.photoURL ||
+        user.photoURL ||
+        "";
+
     const profileData = {
         uid: user.uid,
         name,
         email: user.email || "",
-        photoURL: user.photoURL || oldData.photoURL || "",
+        photoURL,
+
         occupation: oldData.occupation || "",
         location: oldData.location || "",
         bio: oldData.bio || "",
+
         provider: getProvider(user),
         updatedAt: serverTimestamp()
     };
@@ -75,18 +93,24 @@ export async function saveUserProfile(user, extraData = {}) {
         profileData.createdAt = serverTimestamp();
     }
 
-    await setDoc(userRef, profileData, { merge: true });
+    await setDoc(userRef, profileData, {
+        merge: true
+    });
 
     return {
         ...oldData,
         ...profileData,
         name,
         email: user.email || "",
-        photoURL: profileData.photoURL
+        photoURL
     };
 }
 
-// Đăng ký bằng Email.
+
+// ==========================================
+// 3. REGISTER WITH EMAIL
+// ==========================================
+
 export async function registerWithEmail(name, email, password) {
 
     const credential = await createUserWithEmailAndPassword(
@@ -106,7 +130,11 @@ export async function registerWithEmail(name, email, password) {
     return credential.user;
 }
 
-// Đăng nhập bằng Email.
+
+// ==========================================
+// 4. LOGIN WITH EMAIL
+// ==========================================
+
 export async function loginWithEmail(email, password) {
 
     const credential = await signInWithEmailAndPassword(
@@ -120,7 +148,11 @@ export async function loginWithEmail(email, password) {
     return credential.user;
 }
 
-// Đăng nhập Google.
+
+// ==========================================
+// 5. LOGIN WITH GOOGLE
+// ==========================================
+
 export async function loginWithGoogle() {
 
     const credential = await signInWithPopup(
@@ -133,21 +165,34 @@ export async function loginWithGoogle() {
     return credential.user;
 }
 
-// Lấy profile.
+
+// ==========================================
+// 6. GET USER PROFILE
+// ==========================================
+
 export async function getUserProfile(uid) {
 
     const snapshot = await getDoc(
         doc(db, "users", uid)
     );
 
-    return snapshot.exists() ? snapshot.data() : null;
+    return snapshot.exists()
+        ? snapshot.data()
+        : null;
 }
 
-// Cập nhật profile.
+
+// ==========================================
+// 7. UPDATE USER PROFILE
+// ==========================================
+
 export async function updateUserProfile(user, profileData) {
 
-    if (!user || !auth.currentUser ||
-        auth.currentUser.uid !== user.uid) {
+    if (
+        !user ||
+        !auth.currentUser ||
+        auth.currentUser.uid !== user.uid
+    ) {
         throw new Error("User authentication mismatch.");
     }
 
@@ -157,8 +202,8 @@ export async function updateUserProfile(user, profileData) {
         throw new Error("Display name cannot be empty.");
     }
 
-    // Đảm bảo document tồn tại trước khi cập nhật.
-    await saveUserProfile(user);
+    // Đảm bảo profile tồn tại và lấy URL ảnh hiện tại.
+    const existingProfile = await saveUserProfile(user);
 
     // Đồng bộ tên với Firebase Authentication.
     if (user.displayName !== name) {
@@ -173,10 +218,17 @@ export async function updateUserProfile(user, profileData) {
         uid: user.uid,
         name,
         email: user.email || "",
-        photoURL: user.photoURL || "",
+
+        // Không ghi đè ảnh Cloudinary.
+        photoURL:
+            existingProfile.photoURL ||
+            user.photoURL ||
+            "",
+
         occupation: profileData.occupation?.trim() || "",
         location: profileData.location?.trim() || "",
         bio: profileData.bio?.trim() || "",
+
         provider: getProvider(user),
         updatedAt: serverTimestamp()
     };
@@ -185,12 +237,63 @@ export async function updateUserProfile(user, profileData) {
         merge: true
     });
 
-    return {
-        ...updatedData
-    };
+    return updatedData;
 }
 
-// Đăng xuất.
+
+// ==========================================
+// 8. UPDATE USER AVATAR
+// ==========================================
+
+export async function updateUserAvatar(user, photoURL) {
+
+    if (
+        !user ||
+        !auth.currentUser ||
+        auth.currentUser.uid !== user.uid
+    ) {
+        throw new Error("User authentication mismatch.");
+    }
+
+    if (
+        typeof photoURL !== "string" ||
+        !photoURL.startsWith("https://res.cloudinary.com/")
+    ) {
+        throw new Error("Invalid Cloudinary image URL.");
+    }
+
+    const userRef = doc(db, "users", user.uid);
+
+    // Firestore là nguồn dữ liệu avatar chính.
+    await setDoc(userRef, {
+        uid: user.uid,
+        photoURL,
+        updatedAt: serverTimestamp()
+    }, {
+        merge: true
+    });
+
+    // Đồng bộ thêm với Firebase Authentication.
+    // Nếu thao tác này thất bại, URL Firestore vẫn được giữ.
+    try {
+        await updateProfile(user, {
+            photoURL
+        });
+    } catch (error) {
+        console.warn(
+            "Could not sync avatar with Firebase Auth:",
+            error
+        );
+    }
+
+    return photoURL;
+}
+
+
+// ==========================================
+// 9. LOGOUT
+// ==========================================
+
 export async function logoutUser() {
 
     await signOut(auth);
@@ -198,12 +301,20 @@ export async function logoutUser() {
     window.location.replace("login.html");
 }
 
-// Theo dõi trạng thái đăng nhập.
+
+// ==========================================
+// 10. WATCH AUTH STATE
+// ==========================================
+
 export function watchAuthState(callback) {
     return onAuthStateChanged(auth, callback);
 }
 
-// Bảo vệ trang.
+
+// ==========================================
+// 11. REQUIRE AUTHENTICATION
+// ==========================================
+
 export function requireAuth() {
 
     return onAuthStateChanged(auth, (user) => {
@@ -215,7 +326,11 @@ export function requireAuth() {
     });
 }
 
-// Chuyển người đã đăng nhập khỏi trang Login/Register.
+
+// ==========================================
+// 12. REDIRECT IF LOGGED IN
+// ==========================================
+
 export function redirectIfLoggedIn() {
 
     return onAuthStateChanged(auth, (user) => {

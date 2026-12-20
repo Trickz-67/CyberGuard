@@ -1,9 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =====================================
-    // 1. SAMPLE THREAT DATA
-    // =====================================
+    // ==========================================
+    // 1. DEMONSTRATION THREAT DATABASE
+    // ==========================================
 
     const threats = [
         {
@@ -11,137 +11,340 @@ document.addEventListener("DOMContentLoaded", () => {
             domain: "secure-account-example.test",
             type: "Phishing",
             risk: "high",
-            reported: "2026-12-08",
+            reported: "2026-12-18",
             status: "Under review",
-            description: "Demo record representing a reported account impersonation attempt."
+            description: "Demo record representing an account impersonation attempt.",
+            indicators: [
+                "Unexpected account verification request",
+                "Unusual login page",
+                "Request for sensitive account information"
+            ],
+            advice: "Do not enter account credentials through unexpected links. Visit the official service website directly."
         },
         {
             id: "TG-002",
             domain: "download-example.test",
             type: "Malware",
             risk: "high",
-            reported: "2026-12-07",
+            reported: "2026-12-17",
             status: "Reported",
-            description: "Demo record representing a suspicious software download domain."
+            description: "Demo record representing a suspicious software download source.",
+            indicators: [
+                "Unverified software publisher",
+                "Unexpected download prompt",
+                "Unusual installation request"
+            ],
+            advice: "Download software only from official websites or trusted application stores."
         },
         {
             id: "TG-003",
             domain: "prize-example.test",
             type: "Scam",
             risk: "high",
-            reported: "2026-12-06",
+            reported: "2026-12-16",
             status: "Under review",
-            description: "Demo record representing a fake prize notification."
+            description: "Demo record representing a fake prize notification.",
+            indicators: [
+                "Unexpected prize notification",
+                "Request for a payment to claim a prize",
+                "Unverified organizer"
+            ],
+            advice: "Verify promotions through the official organizer. Do not pay unexpected claiming fees."
         },
         {
             id: "TG-004",
             domain: "unknown-example.test",
             type: "Suspicious Domain",
             risk: "medium",
-            reported: "2026-12-05",
+            reported: "2026-12-15",
             status: "Pending review",
-            description: "Demo record representing a domain that requires further investigation."
+            description: "Demo record representing a domain requiring further investigation.",
+            indicators: [
+                "Limited information about the domain",
+                "Unclear website ownership",
+                "Unverified website purpose"
+            ],
+            advice: "Avoid sharing personal information until the website and its owner can be verified."
         },
         {
             id: "TG-005",
             domain: "login-example.test",
             type: "Phishing",
             risk: "high",
-            reported: "2026-12-04",
+            reported: "2026-12-14",
             status: "Reported",
-            description: "Demo record representing a login page impersonation."
+            description: "Demo record representing a login page impersonation.",
+            indicators: [
+                "Unexpected login request",
+                "Inconsistent website identity",
+                "Unusual account verification process"
+            ],
+            advice: "Check the website address carefully and use the official application or website."
         },
         {
             id: "TG-006",
             domain: "shop-example.test",
             type: "Scam",
             risk: "medium",
-            reported: "2026-12-03",
+            reported: "2026-12-13",
             status: "Pending review",
-            description: "Demo record representing a suspicious online shop."
+            description: "Demo record representing a suspicious online shop.",
+            indicators: [
+                "Unclear seller information",
+                "Unusually attractive offers",
+                "Missing or unclear return policy"
+            ],
+            advice: "Research the seller and check independent reviews before making a purchase."
         },
         {
             id: "TG-007",
             domain: "news-example.test",
             type: "Suspicious Domain",
             risk: "low",
-            reported: "2026-12-02",
+            reported: "2026-12-12",
             status: "Reviewed",
-            description: "Demo record marked as low risk for interface demonstration."
+            description: "Demo record marked as low risk for interface demonstration.",
+            indicators: [
+                "Limited reputation information"
+            ],
+            advice: "Continue checking the website's identity and avoid trusting unverified claims."
         },
         {
             id: "TG-008",
             domain: "community-example.test",
             type: "Suspicious Domain",
             risk: "low",
-            reported: "2026-12-01",
+            reported: "2026-12-11",
             status: "Reviewed",
-            description: "Demo record marked as low risk for interface demonstration."
+            description: "Demo record marked as low risk for interface demonstration.",
+            indicators: [
+                "Limited available information"
+            ],
+            advice: "Use normal browsing precautions and verify information before sharing it."
+        },
+        {
+            id: "TG-009",
+            domain: "file-storage-example.test",
+            type: "Malware",
+            risk: "high",
+            reported: "2026-12-10",
+            status: "Under review",
+            description: "Demo record representing an unverified file hosting service.",
+            indicators: [
+                "Unexpected executable downloads",
+                "Unverified file source",
+                "Unclear file publisher"
+            ],
+            advice: "Avoid opening unexpected files. Use trusted security software to check downloaded files."
+        },
+        {
+            id: "TG-010",
+            domain: "backup-example.test",
+            type: "Ransomware",
+            risk: "high",
+            reported: "2026-12-09",
+            status: "Reported",
+            description: "Demo record representing a ransomware-related warning.",
+            indicators: [
+                "Unexpected file access warnings",
+                "Unusual system behavior",
+                "Unverified software activity"
+            ],
+            advice: "Keep offline or protected backups, update software and contact a qualified security professional if an infection is suspected."
+        },
+        {
+            id: "TG-011",
+            domain: "tracking-example.test",
+            type: "Spyware",
+            risk: "medium",
+            reported: "2026-12-08",
+            status: "Pending review",
+            description: "Demo record representing a potentially unwanted monitoring application.",
+            indicators: [
+                "Unexpected permission requests",
+                "Unknown application publisher",
+                "Unusual background activity"
+            ],
+            advice: "Review application permissions and install applications only from trusted sources."
+        },
+        {
+            id: "TG-012",
+            domain: "verify-example.test",
+            type: "Phishing",
+            risk: "medium",
+            reported: "2026-12-07",
+            status: "Reviewed",
+            description: "Demo record representing an unverified verification website.",
+            indicators: [
+                "Unexpected verification request",
+                "Unclear website ownership"
+            ],
+            advice: "Do not provide personal information until the service is verified."
         }
     ];
 
-    // =====================================
-    // 2. ELEMENTS
-    // =====================================
+    // ==========================================
+    // 2. ELEMENT REFERENCES
+    // ==========================================
 
     const searchInput = document.getElementById("searchInput");
     const riskFilter = document.getElementById("riskFilter");
     const typeFilter = document.getElementById("typeFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const sortFilter = document.getElementById("sortFilter");
+
     const tableBody = document.getElementById("threatTableBody");
     const resultCount = document.getElementById("resultCount");
     const emptyState = document.getElementById("emptyState");
-    const clearSearch = document.getElementById("clearSearch");
 
-    // =====================================
-    // 3. RENDER TABLE
-    // =====================================
+    const clearSearch = document.getElementById("clearSearch");
+    const resetFilters = document.getElementById("resetFilters");
+
+    const paginationInfo = document.getElementById("paginationInfo");
+    const paginationButtons = document.getElementById("paginationButtons");
+
+    const totalReports = document.getElementById("totalReports");
+    const highRiskCount = document.getElementById("highRiskCount");
+    const mediumRiskCount = document.getElementById("mediumRiskCount");
+    const lowRiskCount = document.getElementById("lowRiskCount");
+
+    const modalElement = document.getElementById("threatModal");
+
+    const pageSize = 6;
+    let currentPage = 1;
+
+    // ==========================================
+    // 3. STATISTICS
+    // ==========================================
+
+    function updateStatistics() {
+
+        totalReports.textContent = threats.length;
+
+        highRiskCount.textContent =
+            threats.filter(item => item.risk === "high").length;
+
+        mediumRiskCount.textContent =
+            threats.filter(item => item.risk === "medium").length;
+
+        lowRiskCount.textContent =
+            threats.filter(item => item.risk === "low").length;
+    }
+
+    // ==========================================
+    // 4. FILTER DATA
+    // ==========================================
+
+    function getFilteredThreats() {
+
+        const keyword = searchInput.value.trim().toLowerCase();
+
+        let filtered = threats.filter(threat => {
+
+            const searchableContent = [
+                threat.id,
+                threat.domain,
+                threat.type,
+                threat.status,
+                threat.description
+            ].join(" ").toLowerCase();
+
+            const matchesSearch =
+                searchableContent.includes(keyword);
+
+            const matchesRisk =
+                riskFilter.value === "all" ||
+                threat.risk === riskFilter.value;
+
+            const matchesType =
+                typeFilter.value === "all" ||
+                threat.type === typeFilter.value;
+
+            const matchesStatus =
+                statusFilter.value === "all" ||
+                threat.status === statusFilter.value;
+
+            return (
+                matchesSearch &&
+                matchesRisk &&
+                matchesType &&
+                matchesStatus
+            );
+        });
+
+        // Sorting
+
+        switch (sortFilter.value) {
+
+            case "newest":
+                filtered.sort((a, b) =>
+                    b.reported.localeCompare(a.reported)
+                );
+                break;
+
+            case "oldest":
+                filtered.sort((a, b) =>
+                    a.reported.localeCompare(b.reported)
+                );
+                break;
+
+            case "risk": {
+                const priority = {
+                    high: 3,
+                    medium: 2,
+                    low: 1
+                };
+
+                filtered.sort((a, b) =>
+                    priority[b.risk] - priority[a.risk]
+                );
+                break;
+            }
+
+            case "name":
+                filtered.sort((a, b) =>
+                    a.domain.localeCompare(b.domain)
+                );
+                break;
+        }
+
+        return filtered;
+    }
+
+    // ==========================================
+    // 5. RENDER TABLE
+    // ==========================================
 
     function renderThreats() {
 
-        const keyword = searchInput.value.trim().toLowerCase();
-        const selectedRisk = riskFilter.value;
-        const selectedType = typeFilter.value;
+        const filtered = getFilteredThreats();
 
-        const filteredThreats = threats.filter(threat => {
+        const totalPages = Math.ceil(filtered.length / pageSize);
 
-            const matchesKeyword =
-                threat.domain.toLowerCase().includes(keyword) ||
-                threat.type.toLowerCase().includes(keyword) ||
-                threat.id.toLowerCase().includes(keyword);
+        if (currentPage > totalPages) {
+            currentPage = Math.max(1, totalPages);
+        }
 
-            const matchesRisk =
-                selectedRisk === "all" || threat.risk === selectedRisk;
+        const start = (currentPage - 1) * pageSize;
 
-            const matchesType =
-                selectedType === "all" || threat.type === selectedType;
+        const pageThreats = filtered.slice(
+            start,
+            start + pageSize
+        );
 
-            return matchesKeyword && matchesRisk && matchesType;
-        });
+        tableBody.replaceChildren();
 
-        tableBody.innerHTML = "";
+        const riskLabels = {
+            high: "High Risk",
+            medium: "Suspicious",
+            low: "Low Risk"
+        };
 
-        filteredThreats.forEach(threat => {
-
-            const riskLabels = {
-                high: "High Risk",
-                medium: "Suspicious",
-                low: "Low Risk"
-            };
-
-            const riskClass = {
-                high: "risk-high",
-                medium: "risk-medium",
-                low: "risk-low"
-            };
+        pageThreats.forEach(threat => {
 
             const row = document.createElement("tr");
 
-            const cells = [
-                {
-                    className: "domain-cell",
-                    html: `<span class="domain-name"></span><span class="domain-subtitle"></span>`
-                }
-            ];
+            // Domain
 
             const domainCell = document.createElement("td");
             domainCell.className = "domain-cell";
@@ -155,30 +358,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
             domainCell.append(domainName, domainSubtitle);
 
+            // Type
+
             const typeCell = document.createElement("td");
             typeCell.textContent = threat.type;
 
+            // Risk
+
             const riskCell = document.createElement("td");
             const riskBadge = document.createElement("span");
-            riskBadge.className = `risk-badge ${riskClass[threat.risk]}`;
+
+            riskBadge.className = `risk-badge risk-${threat.risk}`;
             riskBadge.textContent = riskLabels[threat.risk];
+
             riskCell.appendChild(riskBadge);
+
+            // Reported date
 
             const dateCell = document.createElement("td");
             dateCell.textContent = threat.reported;
 
+            // Status
+
             const statusCell = document.createElement("td");
             const statusBadge = document.createElement("span");
+
             statusBadge.className = "status-badge";
             statusBadge.textContent = threat.status;
+
             statusCell.appendChild(statusBadge);
 
+            // Details button
+
             const actionCell = document.createElement("td");
+
             const detailButton = document.createElement("button");
-            detailButton.className = "details-button";
-            detailButton.textContent = "Details";
+
             detailButton.type = "button";
-            detailButton.addEventListener("click", () => showDetails(threat.id));
+            detailButton.className = "details-button";
+            detailButton.innerHTML =
+                'View details <i class="bi bi-arrow-up-right"></i>';
+
+            detailButton.addEventListener("click", () => {
+                showDetails(threat.id);
+            });
 
             actionCell.appendChild(detailButton);
 
@@ -194,16 +417,106 @@ document.addEventListener("DOMContentLoaded", () => {
             tableBody.appendChild(row);
         });
 
+        // Result count
+
         resultCount.textContent =
-            `Showing ${filteredThreats.length} of ${threats.length} sample records`;
+            `Showing ${filtered.length} of ${threats.length} demo records`;
 
         emptyState.style.display =
-            filteredThreats.length === 0 ? "block" : "none";
+            filtered.length === 0 ? "block" : "none";
+
+        document.querySelector(".table-responsive").style.display =
+            filtered.length === 0 ? "none" : "block";
+
+        // Pagination
+
+        renderPagination(filtered.length, totalPages);
     }
 
-    // =====================================
-    // 4. THREAT DETAILS
-    // =====================================
+    // ==========================================
+    // 6. PAGINATION
+    // ==========================================
+
+    function renderPagination(totalItems, totalPages) {
+
+        paginationButtons.replaceChildren();
+
+        const start = totalItems === 0
+            ? 0
+            : (currentPage - 1) * pageSize + 1;
+
+        const end = Math.min(
+            currentPage * pageSize,
+            totalItems
+        );
+
+        paginationInfo.textContent =
+            `Showing ${start}-${end} of ${totalItems} records`;
+
+        if (totalPages <= 1) return;
+
+        function createButton(label, page, disabled, active = false) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = label;
+            button.className = "page-button";
+
+            if (active) button.classList.add("active");
+            if (disabled) button.disabled = true;
+
+            button.addEventListener("click", () => {
+                currentPage = page;
+                renderThreats();
+            });
+
+            paginationButtons.appendChild(button);
+        }
+
+        createButton(
+            "‹",
+            currentPage - 1,
+            currentPage === 1
+        );
+
+        for (let page = 1; page <= totalPages; page++) {
+
+            createButton(
+                page,
+                page,
+                false,
+                page === currentPage
+            );
+        }
+
+        createButton(
+            "›",
+            currentPage + 1,
+            currentPage === totalPages
+        );
+    }
+
+    // ==========================================
+    // 7. THREAT DETAILS MODAL
+    // ==========================================
+
+    function addDetailRow(container, label, value) {
+
+        const row = document.createElement("div");
+        row.className = "detail-row";
+
+        const labelElement = document.createElement("span");
+        labelElement.className = "detail-label";
+        labelElement.textContent = label;
+
+        const valueElement = document.createElement("div");
+        valueElement.className = "detail-value";
+        valueElement.textContent = value;
+
+        row.append(labelElement, valueElement);
+        container.appendChild(row);
+    }
 
     function showDetails(id) {
 
@@ -215,56 +528,95 @@ document.addEventListener("DOMContentLoaded", () => {
 
         details.replaceChildren();
 
-        const fields = [
-            ["Record ID", threat.id],
-            ["URL / Domain", threat.domain],
-            ["Threat type", threat.type],
-            ["Risk level", threat.risk.toUpperCase()],
-            ["Reported date", threat.reported],
-            ["Review status", threat.status],
-            ["Description", threat.description]
-        ];
+        addDetailRow(details, "Record ID", threat.id);
+        addDetailRow(details, "URL / Domain", threat.domain);
+        addDetailRow(details, "Threat type", threat.type);
+        addDetailRow(details, "Risk level", threat.risk.toUpperCase());
+        addDetailRow(details, "Reported date", threat.reported);
+        addDetailRow(details, "Review status", threat.status);
+        addDetailRow(details, "Description", threat.description);
 
-        fields.forEach(([label, value]) => {
+        // Indicators
 
-            const row = document.createElement("div");
-            row.className = "detail-row";
+        const indicatorRow = document.createElement("div");
+        indicatorRow.className = "detail-row";
 
-            const labelElement = document.createElement("span");
-            labelElement.className = "detail-label";
-            labelElement.textContent = label;
+        const indicatorTitle = document.createElement("span");
+        indicatorTitle.className = "detail-label";
+        indicatorTitle.textContent = "Potential indicators";
 
-            const valueElement = document.createElement("div");
-            valueElement.className = "detail-value";
-            valueElement.textContent = value;
+        const indicatorList = document.createElement("ul");
+        indicatorList.className = "indicator-list";
 
-            row.append(labelElement, valueElement);
-            details.appendChild(row);
+        threat.indicators.forEach(indicator => {
+
+            const item = document.createElement("li");
+            item.textContent = indicator;
+
+            indicatorList.appendChild(item);
         });
 
-        const modalElement = document.getElementById("threatModal");
-        const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+        indicatorRow.append(indicatorTitle, indicatorList);
+        details.appendChild(indicatorRow);
 
-        modal.show();
+        // Advice
+
+        const adviceRow = document.createElement("div");
+        adviceRow.className = "detail-advice";
+
+        const adviceTitle = document.createElement("h6");
+        adviceTitle.innerHTML =
+            '<i class="bi bi-shield-check"></i> Security recommendation';
+
+        const adviceText = document.createElement("p");
+        adviceText.textContent = threat.advice;
+
+        adviceRow.append(adviceTitle, adviceText);
+        details.appendChild(adviceRow);
+
+        bootstrap.Modal.getOrCreateInstance(modalElement).show();
     }
 
-    // =====================================
-    // 5. SEARCH AND FILTER EVENTS
-    // =====================================
+    // ==========================================
+    // 8. SEARCH AND FILTER EVENTS
+    // ==========================================
 
-    searchInput.addEventListener("input", renderThreats);
-    riskFilter.addEventListener("change", renderThreats);
-    typeFilter.addEventListener("change", renderThreats);
+    function handleFilterChange() {
+        currentPage = 1;
+        renderThreats();
+    }
+
+    searchInput.addEventListener("input", handleFilterChange);
+    riskFilter.addEventListener("change", handleFilterChange);
+    typeFilter.addEventListener("change", handleFilterChange);
+    statusFilter.addEventListener("change", handleFilterChange);
+    sortFilter.addEventListener("change", handleFilterChange);
 
     clearSearch.addEventListener("click", () => {
+
         searchInput.value = "";
-        renderThreats();
+
+        handleFilterChange();
+
         searchInput.focus();
     });
 
-    // =====================================
-    // 6. MOBILE SIDEBAR
-    // =====================================
+    resetFilters.addEventListener("click", () => {
+
+        searchInput.value = "";
+        riskFilter.value = "all";
+        typeFilter.value = "all";
+        statusFilter.value = "all";
+        sortFilter.value = "newest";
+
+        currentPage = 1;
+
+        renderThreats();
+    });
+
+    // ==========================================
+    // 9. MOBILE SIDEBAR
+    // ==========================================
 
     const sidebar = document.getElementById("sidebar");
     const menuToggle = document.getElementById("menuToggle");
@@ -276,6 +628,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     menuToggle.addEventListener("click", () => {
+
         sidebar.classList.toggle("open");
         overlay.classList.toggle("show");
     });
@@ -287,19 +640,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("resize", () => {
+
         if (window.innerWidth > 767) {
             closeSidebar();
         }
     });
 
-    // =====================================
-    // 7. FOOTER YEAR
-    // =====================================
+    // ==========================================
+    // 10. FOOTER YEAR
+    // ==========================================
 
     document.getElementById("currentYear").textContent =
         new Date().getFullYear();
 
-    // Initial render
+    // ==========================================
+    // 11. INITIALIZE
+    // ==========================================
+
+    updateStatistics();
     renderThreats();
 
 });

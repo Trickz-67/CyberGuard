@@ -1,443 +1,489 @@
 
-/* =========================================
-   1. SELECT HTML ELEMENTS
-========================================= */
+document.addEventListener("DOMContentLoaded", () => {
 
-const scannerForm = document.getElementById("scannerForm");
+    const scannerForm =
+        document.getElementById("scannerForm");
 
-const urlInput = document.getElementById("urlInput");
+    const urlInput =
+        document.getElementById("urlInput");
 
-const scanButton = document.getElementById("scanButton");
+    const scanButton =
+        document.getElementById("scanButton");
 
-const scanButtonText = document.getElementById("scanButtonText");
+    const scanButtonText =
+        document.getElementById("scanButtonText");
 
-const clearButton = document.getElementById("clearButton");
+    const clearButton =
+        document.getElementById("clearButton");
 
-const loadingState = document.getElementById("loadingState");
+    const loadingState =
+        document.getElementById("loadingState");
 
-const resultSection = document.getElementById("resultSection");
+    const resultSection =
+        document.getElementById("resultSection");
 
-const resultContent = document.getElementById("resultContent");
+    const resultContent =
+        document.getElementById("resultContent");
 
-const errorMessage = document.getElementById("errorMessage");
+    const errorMessage =
+        document.getElementById("errorMessage");
 
-const errorText = document.getElementById("errorText");
+    const errorText =
+        document.getElementById("errorText");
 
-const yearElement = document.getElementById("currentYear");
+    const yearElement =
+        document.getElementById("currentYear");
 
-
-/* =========================================
-   2. CURRENT YEAR
-========================================= */
-
-if (yearElement) {
-
-    yearElement.textContent = new Date().getFullYear();
-
-}
-
-
-/* =========================================
-   3. CLEAR INPUT
-========================================= */
-
-clearButton.addEventListener("click", () => {
-
-    urlInput.value = "";
-
-    urlInput.focus();
-
-    hideResult();
-
-});
-
-
-/* =========================================
-   4. SHOW / HIDE STATES
-========================================= */
-
-function hideResult() {
-
-    resultSection.hidden = true;
-
-    errorMessage.hidden = true;
-
-}
-
-
-function showLoading(isLoading) {
-
-    loadingState.hidden = !isLoading;
-
-    scanButton.disabled = isLoading;
-
-    scanButtonText.textContent = isLoading
-        ? "Đang kiểm tra..."
-        : "Kiểm tra đường dẫn";
-
-}
-
-
-function showError(message) {
-
-    errorText.textContent = message;
-
-    errorMessage.hidden = false;
-
-    resultSection.hidden = true;
-
-}
-
-
-/* =========================================
-   5. FORMAT URL
-========================================= */
-
-function normalizeURL(value) {
-
-    let input = value.trim();
-
-    if (!input) {
-
-        throw new Error("Vui lòng nhập đường dẫn.");
-
+    if (!scannerForm || !urlInput || !resultContent) {
+        console.error("Scanner elements are missing.");
+        return;
     }
 
-
-    if (!/^https?:\/\//i.test(input)) {
-
-        input = "https://" + input;
-
+    if (yearElement) {
+        yearElement.textContent =
+            new Date().getFullYear();
     }
 
+    // -------------------------------------
+    // RESET
+    // -------------------------------------
 
-    let parsed;
-
-    try {
-
-        parsed = new URL(input);
-
-    } catch {
-
-        throw new Error("Đường dẫn không hợp lệ.");
-
+    function hideResult() {
+        resultSection.hidden = true;
+        errorMessage.hidden = true;
+        resultContent.replaceChildren();
     }
 
+    function showLoading(loading) {
+        loadingState.hidden = !loading;
 
-    if (
-        !["http:", "https:"].includes(parsed.protocol) ||
-        !parsed.hostname ||
-        parsed.username ||
-        parsed.password
-    ) {
+        scanButton.disabled = loading;
 
-        throw new Error("Chỉ hỗ trợ URL HTTP hoặc HTTPS hợp lệ.");
-
+        scanButtonText.textContent = loading
+            ? "Đang phân tích..."
+            : "Kiểm tra đường dẫn";
     }
 
-
-    return parsed.href;
-
-}
-
-
-/* =========================================
-   6. THREAT NAME
-========================================= */
-
-function getThreatDescription(type) {
-
-    const descriptions = {
-
-        MALWARE:
-            "Website có liên quan đến phần mềm độc hại.",
-
-        SOCIAL_ENGINEERING:
-            "Website có dấu hiệu lừa đảo hoặc giả mạo.",
-
-        UNWANTED_SOFTWARE:
-            "Website có liên quan đến phần mềm không mong muốn."
-
-    };
-
-    return descriptions[type] || "Phát hiện dấu hiệu nguy cơ.";
-
-}
-
-
-/* =========================================
-   7. RENDER RESULT
-========================================= */
-
-function renderResult(data) {
-
-    resultSection.hidden = false;
-
-    errorMessage.hidden = true;
-
-
-    const isDanger = data.status === "danger";
-
-    const statusClass = isDanger
-        ? "result-danger"
-        : "result-clear";
-
-
-    const statusIcon = isDanger
-        ? "bi-shield-exclamation"
-        : "bi-shield-check";
-
-
-    const statusTitle = isDanger
-        ? "Phát hiện dấu hiệu nguy cơ"
-        : "Không tìm thấy kết quả trùng khớp";
-
-
-    const statusDescription = isDanger
-        ? "URL có kết quả khớp với dữ liệu nguy cơ của Google Safe Browsing."
-        : "Không tìm thấy URL trong các danh sách nguy cơ đã kiểm tra.";
-
-
-    const safeURL = data.checkedUrl || "";
-
-
-    resultContent.replaceChildren();
-
-
-    const panel = document.createElement("div");
-
-    panel.className = `result-panel ${statusClass}`;
-
-
-    // Status header
-
-    const statusHeader = document.createElement("div");
-
-    statusHeader.className = "result-status";
-
-
-    const icon = document.createElement("div");
-
-    icon.className = "result-status-icon";
-
-    const iconElement = document.createElement("i");
-
-    iconElement.className = `bi ${statusIcon}`;
-
-    icon.appendChild(iconElement);
-
-
-    const statusText = document.createElement("div");
-
-    const title = document.createElement("h4");
-
-    title.textContent = statusTitle;
-
-    const description = document.createElement("p");
-
-    description.textContent = statusDescription;
-
-
-    statusText.append(title, description);
-
-    statusHeader.append(icon, statusText);
-
-
-    // URL display
-
-    const urlBox = document.createElement("div");
-
-    urlBox.className = "result-url";
-
-    urlBox.textContent = safeURL;
-
-
-    panel.append(statusHeader, urlBox);
-
-
-    // Threat information
-
-    if (isDanger && Array.isArray(data.threats)) {
-
-        const threatTitle = document.createElement("h5");
-
-        threatTitle.className = "result-detail-title";
-
-        threatTitle.textContent = "Các dấu hiệu được ghi nhận";
-
-
-        panel.appendChild(threatTitle);
-
-
-        data.threats.forEach(threat => {
-
-            const item = document.createElement("div");
-
-            item.className = "threat-item";
-
-
-            const itemIcon = document.createElement("i");
-
-            itemIcon.className = "bi bi-exclamation-triangle-fill";
-
-
-            const itemText = document.createElement("span");
-
-            itemText.textContent =
-                `${threat.name}: ${getThreatDescription(threat.type)}`;
-
-
-            item.append(itemIcon, itemText);
-
-            panel.appendChild(item);
-
-        });
-
+    function showError(message) {
+        errorText.textContent = message;
+
+        errorMessage.hidden = false;
+        resultSection.hidden = true;
     }
 
-
-    // Explanation
-
-    const explanation = document.createElement("p");
-
-    explanation.className = "result-explanation";
-
-    explanation.textContent = isDanger
-
-        ? "Khuyến nghị: Không tiếp tục truy cập, không cung cấp thông tin cá nhân và không tải nội dung từ đường dẫn này. Hãy xác minh với nguồn chính thức."
-
-        : "Lưu ý: Không tìm thấy kết quả khớp không có nghĩa website chắc chắn an toàn. Hãy kiểm tra tên miền và nguồn gửi liên kết trước khi truy cập.";
-
-
-    panel.appendChild(explanation);
-
-
-    // Source attribution
-
-    const source = document.createElement("span");
-
-    source.className = "result-source";
-
-    source.append(
-        document.createTextNode("Nguồn dữ liệu: ")
-    );
-
-
-    const sourceLink = document.createElement("a");
-
-    sourceLink.href = "https://developers.google.com/safe-browsing";
-
-    sourceLink.target = "_blank";
-
-    sourceLink.rel = "noopener noreferrer";
-
-    sourceLink.textContent = "Google Safe Browsing";
-
-
-    source.appendChild(sourceLink);
-
-    panel.appendChild(source);
-
-
-    resultContent.appendChild(panel);
-
-    resultSection.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
+    clearButton?.addEventListener("click", () => {
+        urlInput.value = "";
+        urlInput.focus();
+        hideResult();
     });
 
-}
+    // -------------------------------------
+    // NORMALIZE URL
+    // -------------------------------------
 
+    function normalizeURL(value) {
+        let input = value.trim();
 
-/* =========================================
-   8. SCAN URL
-========================================= */
-
-scannerForm.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    hideResult();
-
-
-    let normalizedURL;
-
-    try {
-
-        normalizedURL = normalizeURL(urlInput.value);
-
-    } catch (error) {
-
-        showError(error.message);
-
-        return;
-
-    }
-
-
-    showLoading(true);
-
-
-    try {
-
-        const response = await fetch("/api/scan", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                url: normalizedURL
-            })
-
-        });
-
-
-        const data = await response.json();
-
-
-        if (!response.ok || !data.success) {
-
-            throw new Error(
-                data.message || "Không thể hoàn thành kiểm tra."
-            );
-
+        if (!input) {
+            throw new Error("Vui lòng nhập đường dẫn.");
         }
 
+        if (!/^https?:\/\//i.test(input)) {
+            input = "https://" + input;
+        }
 
-        renderResult(data);
+        let parsed;
 
+        try {
+            parsed = new URL(input);
+        } catch {
+            throw new Error("Đường dẫn không hợp lệ.");
+        }
 
-    } catch (error) {
+        if (
+            !["http:", "https:"].includes(parsed.protocol) ||
+            !parsed.hostname ||
+            parsed.username ||
+            parsed.password
+        ) {
+            throw new Error(
+                "Chỉ hỗ trợ URL HTTP hoặc HTTPS hợp lệ."
+            );
+        }
 
-        console.error("Scanner request error:", error);
-
-        showError(
-            error.message ||
-            "Không thể kết nối với máy chủ. Vui lòng thử lại."
-        );
-
-    } finally {
-
-        showLoading(false);
-
+        return parsed.href;
     }
 
+    // -------------------------------------
+    // DOM HELPERS
+    // -------------------------------------
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+    function addSection(panel, heading, items) {
+        if (!Array.isArray(items) || items.length === 0) {
+            return;
+        }
+
+        const title = createElement(
+            "h5",
+            "result-detail-title",
+            heading
+        );
+
+        panel.appendChild(title);
+
+        items.forEach(item => {
+            const element = createElement(
+                "div",
+                "threat-item"
+            );
+
+            const icon = createElement("i", "bi bi-info-circle");
+
+            const text = createElement(
+                "span",
+                "",
+                typeof item === "string"
+                    ? item
+                    : `${item.title}: ${item.explanation}`
+            );
+
+            element.append(icon, text);
+
+            panel.appendChild(element);
+        });
+    }
+
+    // -------------------------------------
+    // RENDER RESULT
+    // -------------------------------------
+
+    function renderResult(data) {
+        resultContent.replaceChildren();
+
+        resultSection.hidden = false;
+        errorMessage.hidden = true;
+
+        const configurations = {
+            danger: {
+                title: "Phát hiện dấu hiệu nguy cơ",
+                description:
+                    "Google Safe Browsing đã ghi nhận URL này.",
+                icon: "bi-shield-exclamation",
+                css: "result-danger"
+            },
+
+            suspicious: {
+                title: "Đường dẫn đáng ngờ",
+                description:
+                    "Hệ thống phát hiện các dấu hiệu cần được kiểm tra thêm.",
+                icon: "bi-shield-fill-exclamation",
+                css: "result-suspicious"
+            },
+
+            no_match: {
+                title: "Không tìm thấy kết quả trùng khớp",
+                description:
+                    "Không tìm thấy URL trong danh sách nguy cơ đã kiểm tra.",
+                icon: "bi-shield-check",
+                css: "result-clear"
+            },
+
+            unknown: {
+                title: "Chưa đủ dữ liệu đánh giá",
+                description:
+                    "Một hoặc nhiều nguồn dữ liệu không thể hoàn thành việc kiểm tra.",
+                icon: "bi-question-circle",
+                css: "result-unknown"
+            }
+        };
+
+        const config = configurations[data.status];
+
+        if (!config) {
+            showError("Máy chủ trả về trạng thái không hợp lệ.");
+            return;
+        }
+
+        const panel = createElement(
+            "div",
+            `result-panel ${config.css}`
+        );
+
+        // Status header
+
+        const header = createElement("div", "result-status");
+
+        const iconBox = createElement(
+            "div",
+            "result-status-icon"
+        );
+
+        iconBox.appendChild(
+            createElement("i", `bi ${config.icon}`)
+        );
+
+        const statusText = createElement(
+            "div",
+            "result-status-text"
+        );
+
+        statusText.append(
+            createElement("h4", "", config.title),
+            createElement("p", "", config.description)
+        );
+
+        header.append(iconBox, statusText);
+
+        // URL
+
+        const urlBox = createElement(
+            "div",
+            "result-url",
+            data.checkedUrl || ""
+        );
+
+        panel.append(header, urlBox);
+
+        // Google threats
+
+        if (data.threats?.length) {
+            addSection(
+                panel,
+                "Các nguy cơ được ghi nhận",
+                data.threats.map(item => item.name)
+            );
+        }
+
+        // Heuristic signals
+
+        addSection(
+            panel,
+            "Phân tích cấu trúc URL",
+            data.heuristic?.signals
+        );
+
+        // Gemini analysis
+
+        const ai = data.ai?.analysis;
+
+        if (ai) {
+            panel.appendChild(
+                createElement(
+                    "h5",
+                    "result-detail-title",
+                    "CyberGuard AI Analysis"
+                )
+            );
+
+            panel.appendChild(
+                createElement(
+                    "p",
+                    "result-explanation",
+                    ai.riskSummary
+                )
+            );
+
+            panel.appendChild(
+                createElement(
+                    "p",
+                    "result-ai-summary",
+                    ai.summary
+                )
+            );
+
+            addSection(
+                panel,
+                "AI Indicators",
+                ai.indicators
+            );
+
+            addSection(
+                panel,
+                "Khuyến nghị từ AI",
+                ai.recommendations
+            );
+        } else {
+            panel.appendChild(
+                createElement(
+                    "p",
+                    "result-explanation",
+                    "Gemini AI hiện không khả dụng. Kết quả vẫn được đánh giá dựa trên những nguồn dữ liệu còn hoạt động."
+                )
+            );
+        }
+
+        // Source information
+
+        const source = createElement(
+            "div",
+            "result-source"
+        );
+
+        source.appendChild(
+            createElement(
+                "p",
+                "",
+                `Google Safe Browsing: ${
+                    data.intelligence?.google?.available
+                        ? "Đã kiểm tra"
+                        : "Không khả dụng"
+                }`
+            )
+        );
+
+        source.appendChild(
+            createElement(
+                "p",
+                "",
+                `Gemini AI: ${
+                    data.ai?.available
+                        ? "Đã phân tích"
+                        : "Không khả dụng"
+                }`
+            )
+        );
+
+        source.appendChild(
+            createElement(
+                "p",
+                "",
+                "Custom ML: Chưa tích hợp mô hình huấn luyện."
+            )
+        );
+
+        const link = createElement("a", "");
+
+        link.href =
+            "https://developers.google.com/safe-browsing";
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent = "Google Safe Browsing";
+
+        source.appendChild(link);
+
+        panel.appendChild(source);
+
+        // Disclaimer
+
+        panel.appendChild(
+            createElement(
+                "p",
+                "result-explanation",
+                "Kết quả là đánh giá hỗ trợ dựa trên dữ liệu hiện có, không phải chứng nhận an toàn tuyệt đối. Không mở đường dẫn đáng ngờ chỉ để kiểm chứng."
+            )
+        );
+
+        resultContent.appendChild(panel);
+
+        resultSection.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+
+    // -------------------------------------
+    // SCAN
+    // -------------------------------------
+
+    scannerForm.addEventListener(
+        "submit",
+        async event => {
+            event.preventDefault();
+
+            hideResult();
+
+            let normalizedURL;
+
+            try {
+                normalizedURL = normalizeURL(urlInput.value);
+            } catch (error) {
+                showError(error.message);
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                const controller = new AbortController();
+
+                const timeout = setTimeout(
+                    () => controller.abort(),
+                    25000
+                );
+
+                let response;
+
+                try {
+                    response = await fetch("/api/scan", {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            url: normalizedURL
+                        }),
+
+                        signal: controller.signal
+                    });
+                } finally {
+                    clearTimeout(timeout);
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message ||
+                        "Không thể hoàn thành kiểm tra."
+                    );
+                }
+
+                renderResult(data);
+
+            } catch (error) {
+                console.error(
+                    "CyberGuard Scanner:",
+                    error
+                );
+
+                showError(
+                    error.name === "AbortError"
+                        ? "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại."
+                        : error.message ||
+                          "Không thể kết nối với máy chủ."
+                );
+
+            } finally {
+                showLoading(false);
+            }
+        }
+    );
+
+    console.log(
+        "%cCyberGuard Hybrid AI Scanner",
+        "color:#00D4FF;font-size:20px;font-weight:bold;"
+    );
+
+    console.log(
+        "Google Safe Browsing + URL Intelligence + Gemini AI"
+    );
 });
-
-
-/* =========================================
-   9. CONSOLE INFORMATION
-========================================= */
-
-console.log(
-    "%cCyberGuard Link Scanner",
-    "color: #00D4FF; font-size: 20px; font-weight: bold;"
-);
-
-console.log(
-    "%cPowered by Google Safe Browsing API",
-    "color: #94A3B8; font-size: 12px;"
-);

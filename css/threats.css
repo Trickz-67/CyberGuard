@@ -781,3 +781,146 @@ a {
         gap: 8px;
     }
 }
+
+/* =====================================
+   THREAT DATABASE - ADVANCED CONTROLS
+===================================== */
+
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    flex-wrap: wrap;
+}
+
+.toolbar-label {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.toolbar-label i {
+    color: var(--primary);
+    margin-right: 5px;
+}
+
+.sort-select {
+    min-width: 155px;
+    height: 36px;
+}
+
+.reset-button {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 7px;
+    background: rgba(0, 212, 255, 0.07);
+    color: var(--primary);
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-button:hover {
+    background: rgba(0, 212, 255, 0.16);
+}
+
+.pagination-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.pagination-container > span {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-button {
+    min-width: 31px;
+    height: 31px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #0b1422;
+    color: var(--text-secondary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.page-button:hover:not(:disabled),
+.page-button.active {
+    background: rgba(0, 212, 255, 0.12);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.page-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Threat detail enhancements */
+
+.indicator-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.indicator-list li::marker {
+    color: var(--primary);
+}
+
+.detail-advice {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px solid rgba(0, 212, 255, 0.18);
+    border-radius: 9px;
+    background: rgba(0, 212, 255, 0.06);
+}
+
+.detail-advice h6 {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.detail-advice p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .table-toolbar {
+        align-items: stretch;
+    }
+
+    .sort-select {
+        flex: 1;
+    }
+
+    .pagination-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pagination-buttons {
+        flex-wrap: wrap;
+    }
+}

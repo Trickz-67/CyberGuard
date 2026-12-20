@@ -3,6 +3,7 @@ import {
     getUserProfile,
     saveUserProfile,
     updateUserProfile,
+    updateUserAvatar,
     logoutUser
 } from "./auth.js";
 
@@ -12,7 +13,12 @@ import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
+
 document.addEventListener("DOMContentLoaded", () => {
+
+    // ==========================================
+    // 1. DOM ELEMENTS
+    // ==========================================
 
     const form = document.getElementById("profileForm");
 
@@ -41,24 +47,62 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const logoutBtn = document.getElementById("logoutBtn");
 
+    // Avatar upload elements
+    const avatarInput = document.getElementById("avatarInput");
+    const avatarMessage = document.getElementById("avatarMessage");
+    const avatarUploadButton = document.querySelector(".avatar-upload-btn");
+
     let currentUser = null;
     let currentProfile = null;
-    let isSaving = false;
 
-    // Thông báo.
+    let isSaving = false;
+    let isUploadingAvatar = false;
+
+
+    // ==========================================
+    // 2. GENERAL MESSAGES
+    // ==========================================
+
     function showMessage(text, isError = false) {
+
+        if (!message) return;
+
         message.textContent = text;
         message.classList.toggle("error", isError);
     }
 
-    // Chữ cái avatar.
-    function getInitial(name) {
-        const value = String(name || "").trim();
 
-        return value ? value.charAt(0).toUpperCase() : "U";
+    function showAvatarMessage(text, type = "") {
+
+        if (!avatarMessage) return;
+
+        avatarMessage.textContent = text;
+
+        avatarMessage.classList.remove(
+            "error",
+            "success"
+        );
+
+        if (type) {
+            avatarMessage.classList.add(type);
+        }
     }
 
-    // Hiển thị avatar.
+
+    // ==========================================
+    // 3. AVATAR RENDERING
+    // ==========================================
+
+    function getInitial(name) {
+
+        const value = String(name || "").trim();
+
+        return value
+            ? value.charAt(0).toUpperCase()
+            : "U";
+    }
+
+
     function renderAvatar(element, name, photoURL) {
 
         if (!element) return;
@@ -74,9 +118,11 @@ document.addEventListener("DOMContentLoaded", () => {
             image.referrerPolicy = "no-referrer";
 
             image.onerror = () => {
+
                 element.replaceChildren(
                     document.createTextNode(getInitial(name))
                 );
+
             };
 
             element.appendChild(image);
@@ -88,7 +134,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Đếm ký tự.
+
+    function renderAllAvatars(profile) {
+
+        renderAvatar(
+            profileAvatar,
+            profile.name,
+            profile.photoURL
+        );
+
+        renderAvatar(
+            topAvatar,
+            profile.name,
+            profile.photoURL
+        );
+    }
+
+
+    // ==========================================
+    // 4. BIO COUNTER
+    // ==========================================
+
     function updateBioCount() {
 
         if (bioCount && bioInput) {
@@ -96,7 +162,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Hiển thị profile.
+
+    // ==========================================
+    // 5. RENDER PROFILE
+    // ==========================================
+
     function renderProfile(profile) {
 
         nameInput.value = profile.name || "";
@@ -111,19 +181,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         topUserName.textContent = profile.name || "User";
 
-        renderAvatar(
-            profileAvatar,
-            profile.name,
-            profile.photoURL
-        );
-
-        renderAvatar(
-            topAvatar,
-            profile.name,
-            profile.photoURL
-        );
+        renderAllAvatars(profile);
 
         if (accountStatus) {
+
             accountStatus.innerHTML =
                 '<i class="bi bi-shield-check"></i> Active account';
         }
@@ -134,13 +195,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 profile.provider === "google.com"
                     ? "Google account"
                     : "Email account";
-
         }
 
         updateBioCount();
     }
 
-    // Chế độ chỉnh sửa.
+
+    // ==========================================
+    // 6. EDIT MODE
+    // ==========================================
+
     function setEditMode(enabled) {
 
         nameInput.disabled = !enabled;
@@ -158,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Lấy dữ liệu form.
+
     function getCurrentFormData() {
 
         return {
@@ -169,7 +233,11 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // Tải profile.
+
+    // ==========================================
+    // 7. LOAD USER PROFILE
+    // ==========================================
+
     async function loadUserProfile(user) {
 
         currentUser = user;
@@ -178,7 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            // Đồng bộ và đảm bảo profile tồn tại.
             await saveUserProfile(user);
 
             const profile = await getUserProfile(user.uid);
@@ -199,11 +266,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 email: user.email || "",
 
+                // Firestore Cloudinary URL được ưu tiên.
                 photoURL:
-                    user.photoURL ||
                     profile.photoURL ||
+                    user.photoURL ||
                     ""
-
             };
 
             renderProfile(currentProfile);
@@ -220,11 +287,193 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Unable to load profile. Check Firestore Rules and authentication.",
                 true
             );
-
         }
     }
 
-    // Chỉnh sửa.
+
+    // ==========================================
+    // 8. UPLOAD AVATAR
+    // ==========================================
+
+    async function uploadAvatar(file) {
+
+        if (!currentUser) {
+            throw new Error("You must sign in first.");
+        }
+
+        // Validate file type.
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            throw new Error(
+                "Only JPG, PNG and WebP images are supported."
+            );
+        }
+
+        // Maximum 5 MB.
+        const MAX_SIZE = 5 * 1024 * 1024;
+
+        if (file.size > MAX_SIZE) {
+            throw new Error(
+                "Image size must not exceed 5 MB."
+            );
+        }
+
+        // Get Firebase ID Token.
+        const idToken = await currentUser.getIdToken();
+
+        // Request signed upload parameters.
+        const signatureResponse = await fetch(
+            "/api/cloudinary-sign",
+            {
+                method: "POST",
+
+                headers: {
+                    "Authorization": `Bearer ${idToken}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        const signatureData = await signatureResponse.json();
+
+        if (
+            !signatureResponse.ok ||
+            !signatureData.success
+        ) {
+            throw new Error(
+                signatureData.message ||
+                "Could not generate Cloudinary signature."
+            );
+        }
+
+        // Prepare Cloudinary upload.
+        const uploadData = new FormData();
+
+        uploadData.append("file", file);
+        uploadData.append("api_key", signatureData.apiKey);
+        uploadData.append("timestamp", signatureData.timestamp);
+        uploadData.append("folder", signatureData.folder);
+        uploadData.append("public_id", signatureData.publicId);
+        uploadData.append("signature", signatureData.signature);
+
+        // Upload image directly to Cloudinary.
+        const cloudinaryResponse = await fetch(
+            `https://api.cloudinary.com/v1_1/${encodeURIComponent(signatureData.cloudName)}/image/upload`,
+            {
+                method: "POST",
+                body: uploadData
+            }
+        );
+
+        const cloudinaryData = await cloudinaryResponse.json();
+
+        if (
+            !cloudinaryResponse.ok ||
+            !cloudinaryData.secure_url
+        ) {
+            throw new Error(
+                cloudinaryData.error?.message ||
+                "Cloudinary image upload failed."
+            );
+        }
+
+        const photoURL = cloudinaryData.secure_url;
+
+        // Save image URL to Firestore and Firebase Auth.
+        await updateUserAvatar(
+            currentUser,
+            photoURL
+        );
+
+        return photoURL;
+    }
+
+
+    // ==========================================
+    // 9. AVATAR INPUT EVENT
+    // ==========================================
+
+    avatarInput?.addEventListener("change", async () => {
+
+        const file = avatarInput.files?.[0];
+
+        if (!file || !currentUser || isUploadingAvatar) {
+            return;
+        }
+
+        isUploadingAvatar = true;
+
+        avatarInput.disabled = true;
+
+        if (avatarUploadButton) {
+            avatarUploadButton.style.pointerEvents = "none";
+            avatarUploadButton.style.opacity = "0.5";
+        }
+
+        showAvatarMessage("Uploading your profile picture...");
+
+        // Preview ảnh tạm thời.
+        const previewURL = URL.createObjectURL(file);
+
+        renderAllAvatars({
+            ...currentProfile,
+            photoURL: previewURL
+        });
+
+        try {
+
+            // Upload and save.
+            const photoURL = await uploadAvatar(file);
+
+            // Update local profile.
+            currentProfile = {
+                ...currentProfile,
+                photoURL
+            };
+
+            renderAllAvatars(currentProfile);
+
+            showAvatarMessage(
+                "Profile picture updated successfully!",
+                "success"
+            );
+
+        } catch (error) {
+
+            console.error("Avatar upload error:", error);
+
+            showAvatarMessage(
+                error.message || "Unable to upload profile picture.",
+                "error"
+            );
+
+        } finally {
+
+            isUploadingAvatar = false;
+
+            avatarInput.disabled = false;
+
+            avatarInput.value = "";
+
+            URL.revokeObjectURL(previewURL);
+
+            if (avatarUploadButton) {
+                avatarUploadButton.style.pointerEvents = "";
+                avatarUploadButton.style.opacity = "";
+            }
+        }
+    });
+
+
+    // ==========================================
+    // 10. EDIT PROFILE EVENT
+    // ==========================================
+
     editButton.addEventListener("click", () => {
 
         if (!currentUser || isSaving) return;
@@ -232,10 +481,13 @@ document.addEventListener("DOMContentLoaded", () => {
         showMessage("");
 
         setEditMode(true);
-
     });
 
-    // Hủy chỉnh sửa.
+
+    // ==========================================
+    // 11. CANCEL EDIT EVENT
+    // ==========================================
+
     cancelButton.addEventListener("click", () => {
 
         if (!currentProfile || isSaving) return;
@@ -245,13 +497,20 @@ document.addEventListener("DOMContentLoaded", () => {
         setEditMode(false);
 
         showMessage("Changes were cancelled.");
-
     });
 
-    // Đếm Bio.
+
+    // ==========================================
+    // 12. BIO INPUT EVENT
+    // ==========================================
+
     bioInput.addEventListener("input", updateBioCount);
 
-    // Lưu profile.
+
+    // ==========================================
+    // 13. SAVE PROFILE EVENT
+    // ==========================================
+
     form.addEventListener("submit", async (event) => {
 
         event.preventDefault();
@@ -318,12 +577,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             saveButton.innerHTML =
                 '<i class="bi bi-check2"></i> Save Changes';
-
         }
-
     });
 
-    // Đăng xuất - chỉ một event listener.
+
+    // ==========================================
+    // 14. LOGOUT EVENT
+    // ==========================================
+
     logoutBtn?.addEventListener("click", async () => {
 
         const confirmed = confirm(
@@ -345,12 +606,14 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Không thể đăng xuất. Vui lòng thử lại.");
 
             logoutBtn.disabled = false;
-
         }
-
     });
 
-    // Theo dõi Firebase Authentication.
+
+    // ==========================================
+    // 15. FIREBASE AUTH STATE
+    // ==========================================
+
     onAuthStateChanged(auth, (user) => {
 
         if (!user) {
@@ -363,10 +626,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         loadUserProfile(user);
-
     });
 
-    // Sidebar mobile.
+
+    // ==========================================
+    // 16. MOBILE SIDEBAR
+    // ==========================================
+
     const sidebar = document.getElementById("sidebar");
     const menuButton = document.getElementById("mobileMenuBtn");
     const overlay = document.getElementById("sidebarOverlay");
@@ -376,7 +642,6 @@ document.addEventListener("DOMContentLoaded", () => {
         sidebar?.classList.remove("open");
 
         overlay?.classList.remove("show");
-
     }
 
     menuButton?.addEventListener("click", () => {
@@ -384,7 +649,6 @@ document.addEventListener("DOMContentLoaded", () => {
         sidebar?.classList.toggle("open");
 
         overlay?.classList.toggle("show");
-
     });
 
     overlay?.addEventListener("click", closeSidebar);
@@ -392,10 +656,13 @@ document.addEventListener("DOMContentLoaded", () => {
     sidebar?.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", closeSidebar);
-
     });
 
-    // Năm hiện tại.
+
+    // ==========================================
+    // 17. CURRENT YEAR
+    // ==========================================
+
     const year = document.getElementById("currentYear");
 
     if (year) {
